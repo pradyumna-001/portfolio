@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { HomeCases } from '../components/HomeCases'
 import { siteContent } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 
@@ -89,74 +90,78 @@ export function HomePage() {
   }, [])
 
   return (
-    <section className="hero-section min-h-[calc(100vh-4rem)]">
-      <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />
+    <>
+      <section className="hero-section min-h-[calc(100vh-4rem)]">
+        <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />
 
-      <div className="hero-content">
-        <div
-          ref={badgeRef}
-          data-delay="0"
-          className={`hero-badge reveal ${isBadgeVisible ? 'visible' : ''}`}
-        >
-          <span className="badge-dot" aria-hidden="true" />
-          Consultoria em automação e IA
-        </div>
-
-        <h1
-          ref={titleRef}
-          data-delay="0"
-          className={`hero-title ${isTitleVisible ? 'visible' : ''}`}
-        >
-          {hero.headlineLines.map((line, index) => (
-            <span className="reveal-line" key={line}>
-              <span className={index === hero.headlineLines.length - 1 ? 'gradient-text' : ''}>
-                {line}
-              </span>
-            </span>
-          ))}
-        </h1>
-
-        <p
-          ref={descriptionRef}
-          data-delay="100"
-          className={`hero-subtitle reveal ${isDescriptionVisible ? 'visible' : ''}`}
-        >
-          {hero.subheadline}
-        </p>
-
-        <div
-          ref={actionsRef}
-          data-delay="200"
-          className={`hero-actions reveal-scale ${areActionsVisible ? 'visible' : ''}`}
-        >
-          <Button asChild magnetic>
-            <a href={hero.ctaPrimary.href} target="_blank" rel="noopener noreferrer">
-              {hero.ctaPrimary.label}
-            </a>
-          </Button>
-          <Button asChild variant="outline" magnetic>
-            <Link to={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
-          </Button>
-        </div>
-
-        {hero.stats && hero.stats.length > 0 && (
+        <div className="hero-content">
           <div
-            ref={statsRef}
-            data-delay="300"
-            className={`hero-stats reveal ${areStatsVisible ? 'visible' : ''}`}
+            ref={badgeRef}
+            data-delay="0"
+            className={`hero-badge reveal ${isBadgeVisible ? 'visible' : ''}`}
           >
-            {hero.stats.map((stat, index) => (
-              <div className="hero-stat-group" key={stat.label}>
-                {index > 0 && <span className="hero-stat-divider" aria-hidden="true" />}
-                <div className="hero-stat">
-                  <span className="hero-stat-number">{stat.value}</span>
-                  <span className="hero-stat-label">{stat.label}</span>
-                </div>
-              </div>
-            ))}
+            <span className="badge-dot" aria-hidden="true" />
+            Consultoria em automação e IA
           </div>
-        )}
-      </div>
-    </section>
+
+          <h1
+            ref={titleRef}
+            data-delay="0"
+            className={`hero-title ${isTitleVisible ? 'visible' : ''}`}
+          >
+            {hero.headlineLines.map((line, index) => (
+              <span className="reveal-line" key={line}>
+                <span className={index === hero.headlineLines.length - 1 ? 'gradient-text' : ''}>
+                  {line}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <p
+            ref={descriptionRef}
+            data-delay="100"
+            className={`hero-subtitle reveal ${isDescriptionVisible ? 'visible' : ''}`}
+          >
+            {hero.subheadline}
+          </p>
+
+          <div
+            ref={actionsRef}
+            data-delay="200"
+            className={`hero-actions reveal-scale ${areActionsVisible ? 'visible' : ''}`}
+          >
+            <Button asChild magnetic>
+              <a href={hero.ctaPrimary.href} target="_blank" rel="noopener noreferrer">
+                {hero.ctaPrimary.label}
+              </a>
+            </Button>
+            <Button asChild variant="outline" magnetic>
+              <Link to={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
+            </Button>
+          </div>
+
+          {hero.stats && hero.stats.length > 0 && (
+            <div
+              ref={statsRef}
+              data-delay="300"
+              className={`hero-stats reveal ${areStatsVisible ? 'visible' : ''}`}
+            >
+              {hero.stats.map((stat, index) => (
+                <div className="hero-stat-group" key={stat.label}>
+                  {index > 0 && <span className="hero-stat-divider" aria-hidden="true" />}
+                  <div className="hero-stat">
+                    <span className="hero-stat-number">{stat.value}</span>
+                    <span className="hero-stat-label">{stat.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <HomeCases />
+    </>
   )
 }
