@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import type { ProjectCase } from '../data/projects'
+import { MiniGraphCanvas } from './MiniGraphCanvas'
 
 export interface ProjectCaseCardProps {
   project: ProjectCase
@@ -184,6 +185,10 @@ export function ProjectCaseCard({
           </p>
         )}
       </section>
+
+      {(project.id === 'corretora-whatsapp' || project.id === 'brokerai') && (
+        <MiniGraphCanvas projectId={project.id} categoria={project.categoria} />
+      )}
 
       <div className="case-stack-accordion">
         <button
