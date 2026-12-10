@@ -1,7 +1,10 @@
-import { useId, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useId, useState, type ReactNode } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import type { ProjectCase } from '../data/projects'
-import { MiniGraphCanvas } from './MiniGraphCanvas'
+
+const MiniGraphCanvas = lazy(() =>
+  import('./MiniGraphCanvas').then((module) => ({ default: module.MiniGraphCanvas })),
+)
 
 export interface ProjectCaseCardProps {
   project: ProjectCase
@@ -187,7 +190,9 @@ export function ProjectCaseCard({
       </section>
 
       {(project.id === 'corretora-whatsapp' || project.id === 'brokerai') && (
-        <MiniGraphCanvas projectId={project.id} categoria={project.categoria} />
+        <Suspense fallback={<div className="mini-graph-loading" aria-label="Carregando memória em grafo" />}>
+          <MiniGraphCanvas projectId={project.id} categoria={project.categoria} />
+        </Suspense>
       )}
 
       <div className="case-stack-accordion">
