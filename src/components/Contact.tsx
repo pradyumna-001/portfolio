@@ -112,10 +112,9 @@ export function Contact() {
   }
 
   return (
-    <section id="contato" className="section-cta py-20 border-t border-border bg-bg-base" aria-labelledby="contact-title">
+    <section id="contato" className="section-cta py-20 border-t border-border bg-bg-base">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <h2
-          id="contact-title"
           ref={titleRef}
           data-delay="0"
           className={`cta-title reveal ${isTitleVisible ? 'visible' : ''}`}
@@ -143,7 +142,6 @@ export function Contact() {
               <input
                 id="contact-name"
                 type="text"
-                required
                 placeholder="Seu nome"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -161,7 +159,6 @@ export function Contact() {
               <input
                 id="contact-email"
                 type="email"
-                required
                 placeholder="seu@email.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
@@ -190,7 +187,6 @@ export function Contact() {
             <textarea
               id="contact-message"
               rows={5}
-              required
               placeholder="Me conta o problema..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}

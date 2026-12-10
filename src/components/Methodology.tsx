@@ -77,14 +77,14 @@ export function Methodology() {
   const { pilares } = siteContent.metodologia
 
   return (
-    <section className="methodology-section py-20 bg-bg-base border-y border-border" aria-labelledby="methodology-title">
+    <section className="methodology-section py-20 bg-bg-base border-y border-border">
       <div className="max-w-7xl mx-auto px-6">
         <header
           ref={headerRef}
           className={`text-center mb-16 reveal ${isHeaderVisible ? 'visible' : ''}`}
         >
           <span className="section-tag">Como penso</span>
-          <h2 id="methodology-title" className="section-title">
+          <h2 className="section-title">
             Automações que <span className="gradient-text">aprendem</span> com cada interação
           </h2>
         </header>

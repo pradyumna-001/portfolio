@@ -56,14 +56,14 @@ export function HomeCases() {
   const [headerRef, isHeaderVisible] = useReveal<HTMLDivElement>()
 
   return (
-    <section className="home-cases py-20 border-y border-border" aria-labelledby="home-cases-title">
+    <section className="home-cases py-20 border-y border-border">
       <div className="max-w-7xl mx-auto px-6">
         <header
           ref={headerRef}
           className={`text-center mb-16 reveal ${isHeaderVisible ? 'visible' : ''}`}
         >
           <span className="section-tag">Casos Reais</span>
-          <h2 id="home-cases-title" className="section-title">Problemas que resolvo</h2>
+          <h2 className="section-title">Problemas que resolvo</h2>
         </header>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

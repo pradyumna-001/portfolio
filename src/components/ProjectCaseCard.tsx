@@ -1,10 +1,7 @@
-import { lazy, Suspense, useId, useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import type { ProjectCase } from '../data/projects'
-
-const MiniGraphCanvas = lazy(() =>
-  import('./MiniGraphCanvas').then((module) => ({ default: module.MiniGraphCanvas })),
-)
+import { MiniGraphCanvas } from './MiniGraphCanvas'
 
 export interface ProjectCaseCardProps {
   project: ProjectCase
@@ -190,33 +187,23 @@ export function ProjectCaseCard({
       </section>
 
       {(project.id === 'corretora-whatsapp' || project.id === 'brokerai') && (
-        <Suspense fallback={<div className="mini-graph-loading" aria-label="Carregando memória em grafo" />}>
-          <MiniGraphCanvas projectId={project.id} categoria={project.categoria} />
-        </Suspense>
+        <MiniGraphCanvas projectId={project.id} categoria={project.categoria} />
       )}
 
       <div className="case-stack-accordion">
-        <h3 className="case-stack-heading">
-          <button
-            type="button"
-            className="case-stack-trigger"
-            aria-expanded={open}
-            aria-controls={stackId}
-            onClick={toggleStack}
-          >
-            <span>Ver stack técnico</span>
-            <svg className="case-stack-chevron" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-        </h3>
-        <div
-          id={stackId}
-          className={`case-stack-content ${open ? 'is-open' : ''}`}
-          role="region"
-          aria-label="Stack técnico"
-          aria-hidden={!open}
+        <button
+          type="button"
+          className="case-stack-trigger"
+          aria-expanded={open}
+          aria-controls={stackId}
+          onClick={toggleStack}
         >
+          <span>Ver stack técnico</span>
+          <svg className="case-stack-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id={stackId} className={`case-stack-content ${open ? 'is-open' : ''}`} aria-hidden={!open}>
           <div className="case-stack">
             {project.stack.map((technology) => {
               const category = getStackCategory(technology)

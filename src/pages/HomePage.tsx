@@ -118,7 +118,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero-section min-h-[calc(100vh-4rem)]" aria-labelledby="hero-title">
+      <section className="hero-section min-h-[calc(100vh-4rem)]">
         <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />
 
         <div className="hero-content">
@@ -132,7 +132,6 @@ export function HomePage() {
           </div>
 
           <h1
-            id="hero-title"
             ref={titleRef}
             data-delay="0"
             className={`hero-title ${isTitleVisible ? 'visible' : ''}`}
