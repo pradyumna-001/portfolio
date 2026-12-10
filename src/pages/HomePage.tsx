@@ -1,32 +1,162 @@
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { Button } from '../components/Button'
+import { siteContent } from '../data/site'
+import { useReveal } from '../hooks/useReveal'
+
+interface Particle {
+  x: number
+  y: number
+  radius: number
+  speedX: number
+  speedY: number
+  opacity: number
+}
+
 export function HomePage() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [badgeRef, isBadgeVisible] = useReveal<HTMLDivElement>()
+  const [titleRef, isTitleVisible] = useReveal<HTMLHeadingElement>()
+  const [descriptionRef, isDescriptionVisible] = useReveal<HTMLParagraphElement>()
+  const [actionsRef, areActionsVisible] = useReveal<HTMLDivElement>()
+  const [statsRef, areStatsVisible] = useReveal<HTMLDivElement>()
+  const { hero } = siteContent
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const context = canvas.getContext('2d')
+    if (!context) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frameId = 0
+    let particles: Particle[] = []
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = rect.width * ratio
+      canvas.height = rect.height * ratio
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+
+      const count = rect.width < 640 ? 24 : 36
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        radius: Math.random() * 1.4 + 0.6,
+        speedX: (Math.random() - 0.5) * 0.12,
+        speedY: (Math.random() - 0.5) * 0.12,
+        opacity: Math.random() * 0.35 + 0.15,
+      }))
+    }
+
+    const draw = () => {
+      const rect = canvas.getBoundingClientRect()
+      context.clearRect(0, 0, rect.width, rect.height)
+
+      for (const particle of particles) {
+        particle.x += particle.speedX
+        particle.y += particle.speedY
+
+        if (particle.x < -4) particle.x = rect.width + 4
+        if (particle.x > rect.width + 4) particle.x = -4
+        if (particle.y < -4) particle.y = rect.height + 4
+        if (particle.y > rect.height + 4) particle.y = -4
+
+        context.beginPath()
+        context.arc(particle.x, particle.y, particle.radius * 4, 0, Math.PI * 2)
+        context.fillStyle = `rgba(96, 165, 250, ${particle.opacity * 0.12})`
+        context.fill()
+
+        context.beginPath()
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
+        context.fillStyle = `rgba(96, 165, 250, ${particle.opacity})`
+        context.fill()
+      }
+
+      frameId = window.requestAnimationFrame(draw)
+    }
+
+    resize()
+    draw()
+    window.addEventListener('resize', resize)
+
+    return () => {
+      window.removeEventListener('resize', resize)
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [])
+
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-6 bg-bg-deep">
-      <div className="max-w-4xl w-full text-center space-y-8">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold font-sans tracking-tight text-text-primary animate-reveal-up">
-          Automação e IA para <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">pequenos negócios</span>
-        </h1>
-        <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto animate-reveal-up" style={{animationDelay: '100ms'}}>
-          Automações no WhatsApp, agentes que aprendem com cada interação, sistemas que evoluem sozinhos.
-          Consultoria para corretoras, advogados e comércio local.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-reveal-up" style={{animationDelay: '200ms'}}>
-          <a
-            href="https://wa.me/5511999999999?text=Olá,%20vim%20pelo%20site.%20Quero%20conversar%20sobre%20automação."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-lg shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300 text-lg"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>
-            Falar no WhatsApp
-          </a>
-          <a
-            href="/projetos"
-            className="inline-flex items-center gap-2 px-8 py-4 border border-border-hover text-text-primary font-semibold rounded-lg hover:bg-bg-card-hover hover:border-blue-500/50 transition-all duration-300 text-lg"
-          >
-            Ver projetos
-          </a>
+    <section className="hero-section min-h-[calc(100vh-4rem)]">
+      <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />
+
+      <div className="hero-content">
+        <div
+          ref={badgeRef}
+          data-delay="0"
+          className={`hero-badge reveal ${isBadgeVisible ? 'visible' : ''}`}
+        >
+          <span className="badge-dot" aria-hidden="true" />
+          Consultoria em automação e IA
         </div>
+
+        <h1
+          ref={titleRef}
+          data-delay="0"
+          className={`hero-title ${isTitleVisible ? 'visible' : ''}`}
+        >
+          {hero.headlineLines.map((line, index) => (
+            <span className="reveal-line" key={line}>
+              <span className={index === hero.headlineLines.length - 1 ? 'gradient-text' : ''}>
+                {line}
+              </span>
+            </span>
+          ))}
+        </h1>
+
+        <p
+          ref={descriptionRef}
+          data-delay="100"
+          className={`hero-subtitle reveal ${isDescriptionVisible ? 'visible' : ''}`}
+        >
+          {hero.subheadline}
+        </p>
+
+        <div
+          ref={actionsRef}
+          data-delay="200"
+          className={`hero-actions reveal-scale ${areActionsVisible ? 'visible' : ''}`}
+        >
+          <Button asChild magnetic>
+            <a href={hero.ctaPrimary.href} target="_blank" rel="noopener noreferrer">
+              {hero.ctaPrimary.label}
+            </a>
+          </Button>
+          <Button asChild variant="outline" magnetic>
+            <Link to={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
+          </Button>
+        </div>
+
+        {hero.stats && hero.stats.length > 0 && (
+          <div
+            ref={statsRef}
+            data-delay="300"
+            className={`hero-stats reveal ${areStatsVisible ? 'visible' : ''}`}
+          >
+            {hero.stats.map((stat, index) => (
+              <div className="hero-stat-group" key={stat.label}>
+                {index > 0 && <span className="hero-stat-divider" aria-hidden="true" />}
+                <div className="hero-stat">
+                  <span className="hero-stat-number">{stat.value}</span>
+                  <span className="hero-stat-label">{stat.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
