@@ -1,69 +1,118 @@
-import { useEffect } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { ProjectCard } from '../components/ProjectCard'
+import { projects } from '../data/projects'
 
 export function ProjectsPage() {
+  const [activeId, setActiveId] = useState(projects[0]?.id ?? '')
+
   useEffect(() => {
-    if (!window.location.hash) return
+    const elements = projects
+      .map((project) => document.getElementById(`case-${project.id}`))
+      .filter((element): element is HTMLElement => element !== null)
 
-    const frameId = window.requestAnimationFrame(() => {
-      document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' })
-    })
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
 
-    return () => window.cancelAnimationFrame(frameId)
+        if (visible[0]) {
+          setActiveId(visible[0].target.id.replace('case-', ''))
+        }
+      },
+      { rootMargin: '-15% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+
+    elements.forEach((element) => observer.observe(element))
+
+    if (window.location.hash) {
+      const frameId = window.requestAnimationFrame(() => {
+        document.querySelector(window.location.hash)?.scrollIntoView({
+          block: 'start',
+          behavior: 'smooth',
+        })
+      })
+
+      return () => {
+        window.cancelAnimationFrame(frameId)
+        observer.disconnect()
+      }
+    }
+
+    return () => observer.disconnect()
   }, [])
+
+  function handleTocClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    event.preventDefault()
+    const hash = `#case-${id}`
+    window.history.pushState(null, '', `/projetos${hash}`)
+    setActiveId(id)
+    document.getElementById(`case-${id}`)?.scrollIntoView({
+      block: 'start',
+      behavior: 'smooth',
+    })
+  }
+
+  function renderLinks(className: string) {
+    return (
+      <nav className={className} aria-label="Índice de casos">
+        <h3>Casos deste portfólio</h3>
+        <ul>
+          {projects.map((project) => (
+            <li key={project.id}>
+              <a
+                href={`#case-${project.id}`}
+                className={activeId === project.id ? 'active' : undefined}
+                aria-current={activeId === project.id ? 'true' : undefined}
+                onClick={(event) => handleTocClick(event, project.id)}
+              >
+                {project.titulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
 
   return (
     <div className="min-h-[calc(100vh-4rem)] px-6 py-16 bg-bg-deep">
-      <div className="max-w-6xl mx-auto space-y-12">
-        <header className="text-center space-y-4">
-          <span className="inline-block px-3 py-1 text-xs font-mono font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-full">
-            Casos Reais
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold font-sans tracking-tight text-text-primary">
-            Projetos entregues
-          </h1>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            9 casos reais de automação WhatsApp, agentes IA com memória, gestão de processos e engenharia avançada.
+      <div className="max-w-7xl mx-auto">
+        <header className="projects-header mb-12">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Início</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Casos Reais</span>
+          </nav>
+          <h1 className="section-title">Casos Reais</h1>
+          <p className="section-subtitle">
+            9 casos reais de automação WhatsApp, gestão de processos, crédito e engenharia avançada.
           </p>
         </header>
 
-        <section aria-label="Lista de projetos">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { id: 'hub-entidades', title: 'Hub Entidades', category: 'Gestão e Processos', status: 'Em produção' },
-              { id: 'corretora-whatsapp', title: 'Corretora WhatsApp', category: 'Automação WhatsApp', status: 'Em produção' },
-              { id: 'consignado-whatsapp', title: 'Consignado WhatsApp', category: 'Crédito e Dados', status: 'Em produção' },
-              { id: 'brokerai', title: 'brokerAI', category: 'Gestão e Processos', status: 'Planejamento avançado' },
-              { id: 'finagent', title: 'FinAgent', category: 'Engenharia Avançada', status: 'Em uso interno' },
-              { id: 'bancaemdia', title: 'bancaemdia-api', category: 'Engenharia Avançada', status: 'Em produção' },
-              { id: 'wager', title: 'wager', category: 'Engenharia Avançada', status: 'Em uso interno' },
-              { id: 'investiga-ai', title: 'investiga_ai', category: 'Crédito e Dados', status: 'Em produção' },
-              { id: 'ong-heliopolis', title: 'ONG Heliópolis', category: 'Gestão e Processos', status: 'Em produção' },
-            ].map((p) => (
-              <article
-                key={p.id}
-                id={`case-${p.id}`}
-                className="bg-bg-card border border-border rounded-xl p-6 hover:border-border-hover hover:bg-bg-card-hover transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <span className="px-2 py-1 text-xs font-mono font-medium text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded">
-                    {p.category}
-                  </span>
-                  <span className="px-2 py-1 text-xs font-mono font-medium text-green-400 bg-green-500/10 border border-green-500/20 rounded">
-                    {p.status}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-text-primary mb-2">{p.title}</h3>
-                <p className="text-text-secondary text-sm mb-4">Detalhes do case em desenvolvimento...</p>
-                <a
-                  href={`/projetos#case-${p.id}`}
-                  className="text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
-                >
-                  Ver detalhes →
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
+        <details className="toc-mobile lg:hidden">
+          <summary>Índice de casos</summary>
+          {renderLinks('toc-mobile-links')}
+        </details>
+
+        <div className="projects-layout">
+          <main className="projects-main">
+            <div className="bento-grid">
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  isLarge={index < 2}
+                />
+              ))}
+            </div>
+          </main>
+
+          <aside className="toc-sidebar hidden lg:block" aria-label="Índice de casos">
+            {renderLinks('toc-sidebar-nav')}
+          </aside>
+        </div>
       </div>
     </div>
   )
