@@ -162,7 +162,7 @@ export function ProjectsPage() {
   function renderLinks(className: string) {
     return (
       <nav className={className} aria-label="Índice de casos">
-        <h3>Casos deste portfólio</h3>
+        <h2>Casos deste portfólio</h2>
         <ul>
           {projects.map((project) => (
             <li key={project.id}>
@@ -190,7 +190,7 @@ export function ProjectsPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Casos Reais</span>
           </nav>
-          <h1 className="section-title">Casos Reais</h1>
+          <h1 id="projects-title" className="section-title">Casos Reais</h1>
           <p className="section-subtitle">
             9 casos reais de automação WhatsApp, gestão de processos, crédito e engenharia avançada.
           </p>
@@ -202,7 +202,7 @@ export function ProjectsPage() {
         </details>
 
         <div className="projects-layout">
-          <main className="projects-main">
+          <div className="projects-main" aria-labelledby="projects-title">
             <div className="bento-grid">
               {projects.map((project, index) => (
                 <ProjectCaseCard
@@ -214,7 +214,7 @@ export function ProjectsPage() {
                 />
               ))}
             </div>
-          </main>
+          </div>
 
           <aside className="toc-sidebar hidden lg:block" aria-label="Índice de casos">
             {renderLinks('toc-sidebar-nav')}

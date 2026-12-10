@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 export interface MiniGraphCanvasProps {
   projectId: string
@@ -52,6 +52,7 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
   const mouseRef = useRef({ x: -1000, y: -1000 })
   const timeRef = useRef(0)
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
+  const instructionsId = useId()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -86,6 +87,7 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
     }
 
     function findHoveredNode() {
+      if (mouseRef.current.x === -1000 && hoverRef.current >= 0) return
       hoverRef.current = -1
       for (let index = 0; index < nodes.length; index += 1) {
         const node = nodes[index]
@@ -274,6 +276,37 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
       if (reducedMotion.matches) draw()
     }
 
+    function handleKeyDown(event: KeyboardEvent) {
+      const navigationKeys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End', 'Escape']
+      if (!navigationKeys.includes(event.key)) return
+      event.preventDefault()
+
+      if (event.key === 'Escape') {
+        mouseRef.current = { x: -1000, y: -1000 }
+        hoverRef.current = -1
+        setTooltip(null)
+        draw()
+        return
+      }
+
+      let nextIndex = hoverRef.current
+      if (event.key === 'Home') nextIndex = 0
+      else if (event.key === 'End') nextIndex = nodes.length - 1
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = nextIndex < 0 ? 0 : (nextIndex + 1) % nodes.length
+      } else {
+        nextIndex = nextIndex < 0 ? nodes.length - 1 : (nextIndex - 1 + nodes.length) % nodes.length
+      }
+
+      hoverRef.current = nextIndex
+      mouseRef.current = { x: -1000, y: -1000 }
+      const node = nodes[nextIndex]
+      if (!node) return
+      const position = nodePosition(node)
+      setTooltip({ label: node.label, x: position.x, y: position.y })
+      draw()
+    }
+
     function handleResize() {
       window.clearTimeout(resizeTimeout)
       resizeTimeout = window.setTimeout(resize, 120)
@@ -283,6 +316,7 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
     resizeObserver.observe(container)
     canvas.addEventListener('pointermove', handlePointerMove)
     canvas.addEventListener('pointerleave', handlePointerLeave)
+    canvas.addEventListener('keydown', handleKeyDown)
     window.addEventListener('resize', handleResize)
     document.addEventListener('visibilitychange', handleVisibility)
     reducedMotion.addEventListener('change', handleMotionPreference)
@@ -295,6 +329,7 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
       resizeObserver.disconnect()
       canvas.removeEventListener('pointermove', handlePointerMove)
       canvas.removeEventListener('pointerleave', handlePointerLeave)
+      canvas.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('resize', handleResize)
       document.removeEventListener('visibilitychange', handleVisibility)
       reducedMotion.removeEventListener('change', handleMotionPreference)
@@ -304,17 +339,23 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
 
   return (
     <section className="mini-graph-section" aria-label="Memória em grafo do projeto">
-      <div className="mini-graph-heading">
+      <h3 className="mini-graph-heading">
         <span>Memória em grafo</span>
         <span className="mini-graph-badge">Tempo real</span>
-      </div>
+      </h3>
       <div ref={containerRef} className="mini-graph-container">
         <canvas
           ref={canvasRef}
           className="mini-graph-canvas"
           role="img"
+          tabIndex={0}
+          aria-describedby={instructionsId}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
           aria-label={`Visualização animada da memória em grafo para ${projectId}, categoria ${categoria}`}
         />
+        <span id={instructionsId} className="sr-only">
+          Use as setas para navegar pelos nós. Pressione Home ou End para ir ao primeiro ou último nó. Escape limpa a seleção.
+        </span>
         {tooltip && (
           <span
             className="mini-graph-tooltip"
@@ -324,6 +365,9 @@ export function MiniGraphCanvas({ projectId, categoria }: MiniGraphCanvasProps) 
             {tooltip.label}
           </span>
         )}
+        <span className="sr-only" aria-live="polite">
+          {tooltip?.label ?? ''}
+        </span>
       </div>
     </section>
   )
