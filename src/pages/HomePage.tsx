@@ -32,7 +32,7 @@ export function HomePage() {
         >
           <Button asChild magnetic>
             <a
-              href="https://wa.me/5511999999999?text=Olá,%20vim%20pelo%20site.%20Quero%20conversar%20sobre%20automação."
+              href="https://wa.me/5522981817697?text=Olá,%20vim%20pelo%20site.%20Quero%20conversar%20sobre%20automação."
               target="_blank"
               rel="noopener noreferrer"
             >

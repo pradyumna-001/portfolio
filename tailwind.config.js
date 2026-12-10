@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg-deep': '#030712',
-        'bg-base': '#0a0f1e',
-        'bg-surface': '#111827',
-        'bg-card': 'rgba(15, 23, 42, 0.55)',
-        'bg-card-hover': 'rgba(20, 30, 55, 0.7)',
+        'bg-deep': 'rgb(var(--bg-deep) / <alpha-value>)',
+        'bg-base': 'rgb(var(--bg-base) / <alpha-value>)',
+        'bg-surface': 'rgb(var(--bg-surface) / <alpha-value>)',
+        'bg-card': 'var(--bg-card)',
+        'bg-card-hover': 'var(--bg-card-hover)',
         blue: '#3b82f6',
         'blue-light': '#60a5fa',
         cyan: '#06b6d4',
@@ -17,11 +17,11 @@ export default {
         gradient: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
         'gradient-text': 'linear-gradient(135deg, #60a5fa, #06b6d4)',
         'gradient-glow': 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(6,182,212,0.15))',
-        'text-primary': '#f1f5f9',
-        'text-secondary': '#94a3b8',
-        'text-muted': '#64748b',
-        border: 'rgba(148, 163, 184, 0.08)',
-        'border-hover': 'rgba(148, 163, 184, 0.15)',
+        'text-primary': 'rgb(var(--text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
+        'text-muted': 'rgb(var(--text-muted) / <alpha-value>)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        'border-hover': 'rgb(var(--border-hover) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
