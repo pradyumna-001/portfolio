@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { Contact } from '../components/Contact'
 import { HomeCases } from '../components/HomeCases'
 import { Methodology } from '../components/Methodology'
 import { siteContent } from '../data/site'
@@ -164,6 +165,7 @@ export function HomePage() {
 
       <Methodology />
       <HomeCases />
+      <Contact />
     </>
   )
 }
