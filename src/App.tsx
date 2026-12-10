@@ -23,6 +23,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/projetos" element={<ProjectsPage />} />
+        <Route path="/projetos/" element={<ProjectsPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
