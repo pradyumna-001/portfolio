@@ -50,7 +50,7 @@ export const siteContent: SiteContent = {
       'Automações no WhatsApp, agentes com memória que evoluem a cada interação, sistemas que você entende e mantém. Consultoria para corretoras, advogados e comércio local.',
     ctaPrimary: {
       label: 'Falar no WhatsApp',
-      href: 'https://wa.me/5511999999999?text=Olá,%20vim%20pelo%20site.%20Quero%20conversar%20sobre%20automação.',
+      href: 'https://wa.me/5522981817697?text=Olá,%20vim%20pelo%20site.%20Quero%20conversar%20sobre%20automação.',
     },
     ctaSecondary: {
       label: 'Ver projetos',
@@ -97,7 +97,7 @@ export const siteContent: SiteContent = {
   },
 
   contato: {
-    whatsappNumber: '5511999999999',
+    whatsappNumber: '5522981817697',
     whatsappMessage:
       'Olá, me chamo {nome} ({email}). Empresa: {empresa}. Mensagem: {mensagem}',
     email: 'gabriel.prady1@gmail.com',

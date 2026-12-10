@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#020617"/>
+  <g stroke="#334155" stroke-width="4"><path d="M150 338h900"/><circle cx="300" cy="338" r="18"/><circle cx="600" cy="338" r="18"/><circle cx="900" cy="338" r="18"/></g>
+  <g fill="#0f172a" stroke="#60a5fa" stroke-width="4"><rect x="210" y="145" width="180" height="130" rx="18"/><rect x="510" y="400" width="180" height="130" rx="18"/><rect x="810" y="145" width="180" height="130" rx="18"/></g>
+  <g fill="#22d3ee" font-family="Arial" font-size="20" text-anchor="middle"><text x="300" y="205">REUNIÃO</text><text x="600" y="460">APOSTA</text><text x="900" y="205">RESULTADO</text></g>
+  <g fill="#64748b" font-family="Arial" font-size="16" text-anchor="middle"><text x="300" y="315">FACTS</text><text x="600" y="545">GRADE ±5pp</text><text x="900" y="315">CALIBRAÇÃO</text></g>
+</svg>

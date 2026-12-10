@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#020617"/>
+  <g transform="translate(100 95)">
+    <rect width="1000" height="485" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+    <g fill="#1e293b"><rect x="40" y="40" width="220" height="405" rx="12"/><rect x="290" y="40" width="670" height="405" rx="12"/></g>
+    <g fill="#22d3ee" font-family="Arial" font-size="18"><text x="75" y="90">CASA</text><text x="75" y="140">TIPSTER</text><text x="75" y="190">MERCADO</text></g>
+    <g stroke="#334155" stroke-width="2"><path d="M320 130h610M320 220h610M320 310h610M320 400h610"/><path d="M450 70v335M600 70v335M750 70v335M850 70v335"/></g>
+    <g fill="#60a5fa"><rect x="470" y="145" width="90" height="48" rx="6"/><rect x="620" y="235" width="90" height="48" rx="6"/><rect x="770" y="325" width="90" height="48" rx="6"/></g>
+  </g>
+</svg>

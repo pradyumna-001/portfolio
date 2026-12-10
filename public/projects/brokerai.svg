@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#020617"/>
+  <g stroke="#2563eb" stroke-width="3" opacity=".7">
+    <path d="M600 338L220 170M600 338l380-168M600 338l-380 168M600 338l380 168M600 338l0-238M600 338l0 238"/>
+  </g>
+  <g fill="#0f172a" stroke="#60a5fa" stroke-width="4">
+    <circle cx="600" cy="338" r="72"/><circle cx="220" cy="170" r="46"/><circle cx="980" cy="170" r="46"/><circle cx="220" cy="506" r="46"/><circle cx="980" cy="506" r="46"/><circle cx="600" cy="100" r="38"/><circle cx="600" cy="576" r="38"/>
+  </g>
+  <g fill="#22d3ee" font-family="Arial" font-size="18" text-anchor="middle"><text x="600" y="346">CLIENTE</text><text x="220" y="176">APÓLICE</text><text x="980" y="176">SINISTRO</text><text x="220" y="512">EVENTO</text><text x="980" y="512">SCORE</text><text x="600" y="106">RENOVAÇÃO</text><text x="600" y="582">SEGURADORA</text></g>
+</svg>

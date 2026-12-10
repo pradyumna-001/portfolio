@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#020617"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g fill="none" stroke="#334155" stroke-width="2"><path d="M120 112h960v450H120z"/><path d="M120 180h960M360 112v450M840 112v450"/></g>
+  <g fill="#111827" stroke="#60a5fa" stroke-width="3">
+    <rect x="160" y="220" width="160" height="220" rx="18"/><rect x="400" y="220" width="400" height="220" rx="18"/><rect x="880" y="220" width="160" height="220" rx="18"/>
+  </g>
+  <g fill="#94a3b8" font-family="Arial" font-size="22"><text x="190" y="264">MEMBROS</text><text x="430" y="264">EVENTOS</text><text x="910" y="264">DOCS</text></g>
+  <g fill="#22d3ee"><circle cx="240" cy="330" r="28"/><circle cx="600" cy="330" r="28"/><circle cx="960" cy="330" r="28"/></g>
+  <g stroke="#22d3ee" stroke-width="5" opacity=".7"><path d="M268 330h304"/><path d="M628 330h304"/></g>
+  <g fill="#64748b" font-family="Arial" font-size="18"><text x="190" y="390">500 usuários</text><text x="540" y="390">centralizados</text><text x="910" y="390">organizados</text></g>
+</svg>

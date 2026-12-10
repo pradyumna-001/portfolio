@@ -69,6 +69,10 @@ function getStackCategory(technology: string): StackIconProps['category'] {
   return 'Backend'
 }
 
+function getProjectIllustration(projectId: string) {
+  return `${import.meta.env.BASE_URL}projects/${projectId}.svg`
+}
+
 export function ProjectCaseCard({
   project,
   isLarge = false,
@@ -100,13 +104,19 @@ export function ProjectCaseCard({
       id={`case-${project.id}`}
       className={`bento-card case-card case-detail-card reveal-mount ${isLarge ? 'bento-large' : ''} ${isVisible ? 'is-visible' : ''}`}
     >
-      <div className="case-media" role="img" aria-label={`Visual ilustrativo do projeto ${project.titulo}`}>
+      <div className="case-media" role="img" aria-label={`Ilustração ilustrativa do projeto ${project.titulo}`}>
+        <img
+          className="case-media-image"
+          src={getProjectIllustration(project.id)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="1200"
+          height="675"
+        />
         <div className="case-media-grid" aria-hidden="true" />
         <div className="case-media-orbit orbit-one" aria-hidden="true" />
         <div className="case-media-orbit orbit-two" aria-hidden="true" />
-        <span className="case-media-mark" aria-hidden="true">
-          {project.categoria === 'Automação WhatsApp' ? 'WA' : project.categoria === 'Engenharia Avançada' ? 'AI' : 'DX'}
-        </span>
       </div>
 
       <header className="case-card-header">

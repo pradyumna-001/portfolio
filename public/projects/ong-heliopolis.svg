@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#020617"/>
+  <g transform="translate(100 90)">
+    <rect width="1000" height="495" rx="28" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+    <g fill="#22d3ee"><circle cx="250" cy="250" r="62"/><circle cx="500" cy="250" r="62"/><circle cx="750" cy="250" r="62"/></g>
+    <g fill="#60a5fa" opacity=".8"><circle cx="250" cy="250" r="20"/><circle cx="500" cy="250" r="20"/><circle cx="750" cy="250" r="20"/></g>
+    <g stroke="#334155" stroke-width="4"><path d="M312 250h126M562 250h126"/></g>
+  </g>
+  <g fill="#94a3b8" font-family="Arial" font-size="20" text-anchor="middle"><text x="350" y="500">ALUNOS</text><text x="600" y="500">ATIVIDADES</text><text x="850" y="500">IMPACTO</text></g>
+</svg>
