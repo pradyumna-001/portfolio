@@ -1,10 +1,11 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ProjectCard } from '../components/ProjectCard'
+import { ProjectCaseCard } from '../components/ProjectCaseCard'
 import { projects } from '../data/projects'
 
 export function ProjectsPage() {
   const [activeId, setActiveId] = useState(projects[0]?.id ?? '')
+  const [openStackId, setOpenStackId] = useState<string | null>(null)
 
   useEffect(() => {
     const elements = projects
@@ -100,10 +101,12 @@ export function ProjectsPage() {
           <main className="projects-main">
             <div className="bento-grid">
               {projects.map((project, index) => (
-                <ProjectCard
+                <ProjectCaseCard
                   key={project.id}
                   project={project}
                   isLarge={index < 2}
+                  isStackOpen={openStackId === project.id}
+                  onStackToggle={setOpenStackId}
                 />
               ))}
             </div>
