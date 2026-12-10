@@ -6,6 +6,32 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+[data-theme="dark"] {
+  --bg-deep: 3 7 18;
+  --bg-base: 10 15 30;
+  --bg-surface: 17 24 39;
+  --bg-card: rgba(15, 23, 42, 0.55);
+  --bg-card-hover: rgba(20, 30, 55, 0.7);
+  --text-primary: 241 245 249;
+  --text-secondary: 148 163 184;
+  --text-muted: 100 116 139;
+  --border: 148 163 184;
+  --border-hover: 148 163 184;
+}
+
+[data-theme="light"] {
+  --bg-deep: 255 255 255;
+  --bg-base: 248 250 252;
+  --bg-surface: 241 245 249;
+  --bg-card: rgba(226, 232, 240, 0.75);
+  --bg-card-hover: rgba(203, 213, 225, 0.9);
+  --text-primary: 15 23 42;
+  --text-secondary: 71 85 105;
+  --text-muted: 100 116 139;
+  --border: 203 213 225;
+  --border-hover: 148 163 184;
+}
+
 .reveal,
 .reveal-left,
 .reveal-right,
