@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecionando...</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = '/portfolio';
+        if (path.startsWith(base)) {
+          path = path.slice(base.length);
+        }
+        var hash = path.replace(/^\//, '');
+        window.location.href = '/portfolio/#' + hash;
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecionando para <a href="/portfolio/">portfolio</a>...</p>
+  </body>
+</html>
