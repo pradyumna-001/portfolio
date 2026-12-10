@@ -17,7 +17,7 @@ export default function App() {
 
 function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bg-deep text-text-primary">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-bg-deep text-text-primary">
       <h1 className="text-4xl font-bold">404 — Página não encontrada</h1>
     </div>
   )
