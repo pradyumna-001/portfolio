@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { HomeCases } from '../components/HomeCases'
+import { Methodology } from '../components/Methodology'
 import { siteContent } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 
@@ -161,6 +162,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <Methodology />
       <HomeCases />
     </>
   )
