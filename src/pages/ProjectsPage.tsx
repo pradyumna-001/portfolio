@@ -1,4 +1,16 @@
+import { useEffect } from 'react'
+
 export function ProjectsPage() {
+  useEffect(() => {
+    if (!window.location.hash) return
+
+    const frameId = window.requestAnimationFrame(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' })
+    })
+
+    return () => window.cancelAnimationFrame(frameId)
+  }, [])
+
   return (
     <div className="min-h-[calc(100vh-4rem)] px-6 py-16 bg-bg-deep">
       <div className="max-w-6xl mx-auto space-y-12">
