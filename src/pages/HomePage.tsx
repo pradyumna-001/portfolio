@@ -35,6 +35,7 @@ export function HomePage() {
 
     let frameId = 0
     let particles: Particle[] = []
+    let isVisible = false
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -55,6 +56,7 @@ export function HomePage() {
     }
 
     const draw = () => {
+      if (!isVisible) return
       const rect = canvas.getBoundingClientRect()
       context.clearRect(0, 0, rect.width, rect.height)
 
@@ -81,11 +83,34 @@ export function HomePage() {
       frameId = window.requestAnimationFrame(draw)
     }
 
-    resize()
-    draw()
+    const start = () => {
+      if (isVisible) return
+      isVisible = true
+      resize()
+      draw()
+    }
+
+    const stop = () => {
+      isVisible = false
+      window.cancelAnimationFrame(frameId)
+      frameId = 0
+      const rect = canvas.getBoundingClientRect()
+      context.clearRect(0, 0, rect.width, rect.height)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) start()
+        else stop()
+      },
+      { threshold: 0.1 },
+    )
+
+    observer.observe(canvas)
     window.addEventListener('resize', resize)
 
     return () => {
+      observer.disconnect()
       window.removeEventListener('resize', resize)
       window.cancelAnimationFrame(frameId)
     }
@@ -163,8 +188,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <Methodology />
       <HomeCases />
+      <Methodology />
       <Contact />
     </>
   )
