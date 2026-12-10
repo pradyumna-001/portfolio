@@ -47,6 +47,19 @@
         history.replaceState(null, '', redirect);
       })();
     </script>
+    <script>
+      (function () {
+        var hash = window.location.hash;
+        if (hash && hash.startsWith('#')) {
+          var path = hash.slice(1);
+          if (path.startsWith('/')) {
+            history.replaceState(null, '', path);
+          } else {
+            history.replaceState(null, '', '/' + path);
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
