@@ -3,9 +3,113 @@ import { Link } from 'react-router-dom'
 import { ProjectCaseCard } from '../components/ProjectCaseCard'
 import { projects } from '../data/projects'
 
+const SITE_URL = 'https://pradyumna-001.github.io/portfolio'
+const PROJECTS_URL = `${SITE_URL}/projetos`
+const PROJECTS_IMAGE_URL = `${SITE_URL}/og-projects.png`
+
+interface SeoMeta {
+  name?: string
+  property?: string
+  content: string
+}
+
+function setMetaTag(meta: SeoMeta) {
+  const attribute = meta.name ? 'name' : 'property'
+  const key = meta.name ?? meta.property
+  if (!key) return
+
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(attribute, key)
+    document.head.appendChild(element)
+  }
+  element.setAttribute('content', meta.content)
+}
+
 export function ProjectsPage() {
   const [activeId, setActiveId] = useState(projects[0]?.id ?? '')
   const [openStackId, setOpenStackId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const previousTitle = document.title
+    const previousDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content
+    const metaTags: SeoMeta[] = [
+      { name: 'description', content: '9 casos reais de automação WhatsApp, agentes IA com memória, gestão de processos e engenharia avançada.' },
+      { property: 'og:title', content: 'Casos Reais — Gabriel Pradyumna' },
+      { property: 'og:description', content: '9 casos reais de automação WhatsApp, agentes IA com memória, gestão de processos e engenharia avançada.' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: PROJECTS_URL },
+      { property: 'og:image', content: PROJECTS_IMAGE_URL },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Casos Reais — Gabriel Pradyumna' },
+      { name: 'twitter:description', content: '9 casos reais de automação WhatsApp, agentes IA com memória, gestão de processos e engenharia avançada.' },
+      { name: 'twitter:image', content: PROJECTS_IMAGE_URL },
+    ]
+    const previousMetaTags = metaTags.map((meta) => {
+      const attribute = meta.name ? 'name' : 'property'
+      const key = meta.name ?? meta.property
+      const element = key
+        ? document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
+        : null
+      return { meta, element, content: element?.getAttribute('content') }
+    })
+    const previousCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href
+
+    document.title = 'Casos Reais — Gabriel Pradyumna'
+    metaTags.forEach(setMetaTag)
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = PROJECTS_URL
+
+    const itemList = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Portfólio de Projetos — Gabriel Pradyumna',
+      description: '9 casos reais de consultoria IA/Automação',
+      numberOfItems: projects.length,
+      itemListElement: projects.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: project.titulo.split(' — ')[0],
+        description: project.resultado,
+        url: `${PROJECTS_URL}#case-${project.id}`,
+      })),
+    }
+
+    const jsonLd = document.createElement('script')
+    jsonLd.type = 'application/ld+json'
+    jsonLd.dataset.projectsItemList = 'true'
+    jsonLd.textContent = JSON.stringify(itemList)
+    document.head.appendChild(jsonLd)
+
+    return () => {
+      document.title = previousTitle
+      const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+      if (description && previousDescription) {
+        description.content = previousDescription
+      }
+      previousMetaTags.forEach(({ meta, element, content }) => {
+        if (element) {
+          if (content !== null && content !== undefined) element.setAttribute('content', content)
+        } else {
+          const attribute = meta.name ? 'name' : 'property'
+          const key = meta.name ?? meta.property
+          if (key) document.head.querySelector(`meta[${attribute}="${key}"]`)?.remove()
+        }
+      })
+      if (canonical) {
+        if (previousCanonical) canonical.href = previousCanonical
+        else canonical.remove()
+      }
+      document.head.querySelector('script[data-projects-item-list="true"]')?.remove()
+    }
+  }, [])
 
   useEffect(() => {
     const elements = projects
