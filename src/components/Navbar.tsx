@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { siteContent } from '../data/site'
 import { useTheme } from '../hooks/useTheme'
@@ -51,6 +51,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { theme, resolvedTheme, toggleTheme } = useTheme()
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 8)
@@ -62,12 +64,49 @@ export function Navbar() {
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false)
+      if (event.key === 'Escape' && isMenuOpen) {
+        setIsMenuOpen(false)
+        menuToggleRef.current?.focus()
+      }
+
+      if (event.key === 'Tab' && isMenuOpen && mobileMenuRef.current) {
+        const focusable = Array.from(
+          mobileMenuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((element) => !element.hasAttribute('disabled'))
+
+        const first = focusable[0]
+        const last = focusable.at(-1)
+        if (!first || !last) return
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
 
     window.addEventListener('keydown', handleEscape)
     return () => window.removeEventListener('keydown', handleEscape)
-  }, [])
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.requestAnimationFrame(() => {
+      mobileMenuRef.current?.querySelector<HTMLElement>('a[href], button')?.focus()
+    })
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isMenuOpen])
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative py-2 text-sm font-medium transition-colors ${
@@ -114,6 +153,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuToggleRef}
           type="button"
           className="hidden h-10 w-10 items-center justify-center rounded-lg border border-border text-text-primary transition-colors hover:border-border-hover hover:bg-bg-card md:inline-flex"
           aria-label={`${themeLabel}. Alterar tema`}
@@ -183,14 +223,19 @@ export function Navbar() {
       </nav>
 
       <div
+        ref={mobileMenuRef}
         id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu móvel"
+        aria-hidden={!isMenuOpen}
         className={`absolute top-16 right-0 left-0 border-b border-border bg-bg-deep/95 px-6 backdrop-blur-xl transition-all duration-300 md:hidden ${
           isMenuOpen
             ? 'visible translate-y-0 opacity-100'
             : 'invisible -translate-y-2 opacity-0'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 py-4">
+        <nav className="mx-auto flex max-w-7xl flex-col gap-2 py-4" aria-label="Navegação móvel">
           <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
             Home
           </NavLink>
@@ -218,7 +263,7 @@ export function Navbar() {
           >
             WhatsApp
           </a>
-        </div>
+        </nav>
       </div>
     </header>
   )

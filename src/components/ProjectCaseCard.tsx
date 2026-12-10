@@ -191,19 +191,27 @@ export function ProjectCaseCard({
       )}
 
       <div className="case-stack-accordion">
-        <button
-          type="button"
-          className="case-stack-trigger"
-          aria-expanded={open}
-          aria-controls={stackId}
-          onClick={toggleStack}
+        <h3 className="case-stack-heading">
+          <button
+            type="button"
+            className="case-stack-trigger"
+            aria-expanded={open}
+            aria-controls={stackId}
+            onClick={toggleStack}
+          >
+            <span>Ver stack técnico</span>
+            <svg className="case-stack-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </h3>
+        <div
+          id={stackId}
+          className={`case-stack-content ${open ? 'is-open' : ''}`}
+          role="region"
+          aria-label="Stack técnico"
+          aria-hidden={!open}
         >
-          <span>Ver stack técnico</span>
-          <svg className="case-stack-chevron" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-        <div id={stackId} className={`case-stack-content ${open ? 'is-open' : ''}`} aria-hidden={!open}>
           <div className="case-stack">
             {project.stack.map((technology) => {
               const category = getStackCategory(technology)
