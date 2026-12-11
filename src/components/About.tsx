@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { siteContent } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
@@ -6,6 +7,9 @@ export function About() {
   const [photoRef, isPhotoVisible] = useReveal<HTMLDivElement>()
   const [textRef, isTextVisible] = useReveal<HTMLDivElement>()
   const { sobre } = siteContent
+  const [fotoDisponivel, setFotoDisponivel] = useState(true)
+  // Para publicar a foto, basta enviar o arquivo como public/gabriel.jpg
+  // nesta branch. Enquanto ele não existir, o placeholder abaixo é exibido.
   const fotoSrc = `${import.meta.env.BASE_URL}gabriel.jpg`
 
   return (
@@ -22,13 +26,41 @@ export function About() {
               boxShadow: '0 30px 80px rgba(0,0,0,.45), 0 0 80px rgba(59,130,246,.12)',
             }}
           >
-            <img
-              src={fotoSrc}
-              alt="Gabriel Pradyumna, engenheiro de software de Saquarema"
-              className="block w-full object-cover"
-              style={{ aspectRatio: '4 / 5', objectPosition: '50% 28%' }}
-              loading="lazy"
-            />
+            {fotoDisponivel ? (
+              <img
+                src={fotoSrc}
+                alt="Gabriel Pradyumna, engenheiro de software de Saquarema"
+                className="block w-full object-cover"
+                style={{ aspectRatio: '4 / 5', objectPosition: '50% 28%' }}
+                loading="lazy"
+                onError={() => setFotoDisponivel(false)}
+              />
+            ) : (
+              <div
+                className="flex w-full flex-col items-center justify-center gap-4 px-8 text-center"
+                style={{
+                  aspectRatio: '4 / 5',
+                  background:
+                    'radial-gradient(circle at 50% 32%, rgba(59,130,246,.35), transparent 55%), linear-gradient(160deg, #111827, #030712)',
+                }}
+                role="img"
+                aria-label="Espaço reservado para a foto de Gabriel Pradyumna"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-28 w-28 items-center justify-center rounded-full font-mono text-4xl font-black text-white"
+                  style={{ background: 'linear-gradient(135deg,#3b82f6,#06b6d4)' }}
+                >
+                  GP
+                </span>
+                <span className="text-sm font-semibold text-slate-300">
+                  Foto de apresentação
+                </span>
+                <span className="font-mono text-xs text-slate-500">
+                  public/gabriel.jpg
+                </span>
+              </div>
+            )}
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-40"
