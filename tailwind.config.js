@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg-deep': 'rgb(var(--bg-deep) / <alpha-value>)',
-        'bg-base': 'rgb(var(--bg-base) / <alpha-value>)',
-        'bg-surface': 'rgb(var(--bg-surface) / <alpha-value>)',
-        'bg-card': 'var(--bg-card)',
-        'bg-card-hover': 'var(--bg-card-hover)',
+        'bg-deep': 'color-mix(in srgb, var(--bg-deep) calc(<alpha-value> * 100%), transparent)',
+        'bg-base': 'color-mix(in srgb, var(--bg-base) calc(<alpha-value> * 100%), transparent)',
+        'bg-surface': 'color-mix(in srgb, var(--bg-surface) calc(<alpha-value> * 100%), transparent)',
+        'bg-card': 'color-mix(in srgb, var(--bg-card) calc(<alpha-value> * 100%), transparent)',
+        'bg-card-hover': 'color-mix(in srgb, var(--bg-card-hover) calc(<alpha-value> * 100%), transparent)',
         blue: '#3b82f6',
         'blue-light': '#60a5fa',
         cyan: '#06b6d4',
@@ -17,11 +17,11 @@ export default {
         gradient: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
         'gradient-text': 'linear-gradient(135deg, #60a5fa, #06b6d4)',
         'gradient-glow': 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(6,182,212,0.15))',
-        'text-primary': 'rgb(var(--text-primary) / <alpha-value>)',
-        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
-        'text-muted': 'rgb(var(--text-muted) / <alpha-value>)',
-        border: 'rgb(var(--border) / <alpha-value>)',
-        'border-hover': 'rgb(var(--border-hover) / <alpha-value>)',
+        'text-primary': 'color-mix(in srgb, var(--text-primary) calc(<alpha-value> * 100%), transparent)',
+        'text-secondary': 'color-mix(in srgb, var(--text-secondary) calc(<alpha-value> * 100%), transparent)',
+        'text-muted': 'color-mix(in srgb, var(--text-muted) calc(<alpha-value> * 100%), transparent)',
+        border: 'color-mix(in srgb, var(--border) calc(<alpha-value> * 100%), transparent)',
+        'border-hover': 'color-mix(in srgb, var(--border-hover) calc(<alpha-value> * 100%), transparent)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { ProjectsPage } from './pages/ProjectsPage'
+import { SolucoesPage } from './pages/SolucoesPage'
 
 export default function App() {
   const location = useLocation()
@@ -22,6 +23,8 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/solucoes" element={<SolucoesPage />} />
+        <Route path="/solucoes/" element={<SolucoesPage />} />
         <Route path="/projetos" element={<ProjectsPage />} />
         <Route path="/projetos/" element={<ProjectsPage />} />
         <Route path="*" element={<NotFound />} />

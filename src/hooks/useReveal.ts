@@ -10,6 +10,9 @@ export function useReveal<T extends HTMLElement>(options: IntersectionObserverIn
     if (!element) return
 
     let timeoutId: number | undefined
+    // Fallback: se o observador não disparar (ex.: visualizadores de arquivo
+    // em alguns celulares), o conteúdo aparece mesmo assim após 1s.
+    const fallbackId = window.setTimeout(() => setIsVisible(true), 1000)
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return
@@ -29,6 +32,7 @@ export function useReveal<T extends HTMLElement>(options: IntersectionObserverIn
     observer.observe(element)
     return () => {
       if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+      window.clearTimeout(fallbackId)
       observer.disconnect()
     }
   }, [root, rootMargin, threshold])
