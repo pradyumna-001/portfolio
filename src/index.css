@@ -10,6 +10,17 @@
   --text-secondary: #94a3b8;
   --text-muted: #8494a7;
   --border-hover: rgba(148, 163, 184, 0.15);
+  --bg-deep: #030712;
+  --bg-base: #070d1d;
+  --bg-surface: #0f172a;
+  --bg-card: #111827;
+  --bg-card-hover: #1f2937;
+  --border: rgba(148, 163, 184, 0.16);
+}
+
+body {
+  background: #030712;
+  color: var(--text-primary);
 }
 
 ::selection {
@@ -1468,6 +1479,74 @@ article[id^="case-"] {
   }
 }
 
+/* Demo animada das motos — mesma linguagem visual do site */
+.moto-demo-live {
+  animation: moto-demo-glow 2.6s ease-in-out infinite;
+}
+
+.moto-message-in {
+  animation: moto-message-in 0.55s var(--ease-out) both;
+}
+
+.moto-summary-pop {
+  animation: moto-summary-pop 0.5s var(--ease-out) both;
+}
+
+.moto-typing-dot {
+  animation: moto-typing 1s ease-in-out infinite;
+}
+
+.moto-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.moto-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.moto-flow-line {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e, #06b6d4, #3b82f6);
+  background-size: 200% 100%;
+  animation: moto-flow 2.2s linear infinite;
+  transition: width 0.8s var(--ease-out);
+}
+
+.moto-temp-fill {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e);
+  background-size: 200% 100%;
+  animation: moto-flow 2.2s linear infinite;
+  transition: width 0.9s var(--ease-out);
+}
+
+.moto-step-active {
+  animation: moto-step-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes moto-message-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes moto-summary-pop {
+  0% { opacity: 0.35; transform: translateY(4px); border-color: rgba(34, 211, 238, 0.55); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes moto-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes moto-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes moto-demo-glow {
+  0%, 100% { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(6, 182, 212, 0.0); }
+  50% { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(6, 182, 212, 0.10); }
+}
+
+@keyframes moto-step-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-line > span,
   .reveal,
@@ -1478,6 +1557,13 @@ article[id^="case-"] {
   .comparison-arrow,
   .dash-kpi-progress,
   .case-stack-chevron,
+  .moto-demo-live,
+  .moto-message-in,
+  .moto-summary-pop,
+  .moto-typing-dot,
+  .moto-flow-line,
+  .moto-temp-fill,
+  .moto-step-active,
   .skip-link {
     animation-duration: 0.01ms;
     transition-duration: 0.01ms;

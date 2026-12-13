@@ -55,6 +55,9 @@ export function Navbar() {
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
+          <NavLink to="/solucoes" className={navLinkClass}>
+            Soluções
+          </NavLink>
           <NavLink to="/projetos" className={navLinkClass}>
             Projetos
           </NavLink>
@@ -130,6 +133,13 @@ export function Navbar() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 py-4">
           <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
             Home
+          </NavLink>
+          <NavLink
+            to="/solucoes"
+            className={navLinkClass}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Soluções
           </NavLink>
           <NavLink
             to="/projetos"
