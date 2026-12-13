@@ -22,7 +22,7 @@ const CENAS: Cena[] = [
   {
     etapa: 0,
     legenda:
-      'A Ana Paula chama no WhatsApp depois do horário comercial. Hoje, essa mensagem esperaria até o dia seguinte — e ela poderia agendar em outra clínica.',
+      'A Ana Paula chama no WhatsApp depois do horário comercial. Em um processo manual, o agendamento aguardaria o próximo dia útil; com o atendimento automático, ela agenda na hora.',
     ficha: [
       ['Paciente', 'Ana Paula'],
       ['Canal', 'WhatsApp'],
@@ -77,7 +77,7 @@ const CENAS: Cena[] = [
   {
     etapa: 4,
     legenda:
-      'Depois da consulta, o retorno programado pela clínica já fica agendado e o lembrete sai na data certa. O paciente não some — e a recepção não precisa caçar ninguém.',
+      'Depois da consulta, o retorno programado pela clínica já fica agendado e o lembrete sai na data certa. O acompanhamento fica registrado, sem controle manual da recepção.',
     ficha: [
       ['Retorno', 'Programado em 30 dias'],
       ['Lembrete', 'Automático'],
@@ -88,7 +88,7 @@ const CENAS: Cena[] = [
   {
     etapa: 4,
     legenda:
-      'No painel, a gestão vê ocupação da agenda, faltas evitadas e receita por profissional. A clínica para de perder horário — e de adivinhar.',
+      'No painel, a gestão acompanha a ocupação da agenda, as faltas evitadas e a receita por profissional — com dados, sem depender de estimativas.',
     ficha: [
       ['Ocupação da agenda', '92%'],
       ['Faltas na semana', '2 (antes: 7)'],

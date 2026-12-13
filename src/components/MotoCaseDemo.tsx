@@ -18,9 +18,9 @@ type Etapa = 'inicio' | 'modelo' | 'entrada' | 'prazo' | 'pos-simulacao' | 'visi
 type Modo = 'hoje' | 'solucao'
 
 const MODELOS: Modelo[] = [
-  { nome: 'Modelo A (ilustrativo)', preco: 12990, detalhe: 'urbano, ideal para o dia a dia' },
-  { nome: 'Modelo B (ilustrativo)', preco: 16990, detalhe: 'mais autonomia para trajetos longos' },
-  { nome: 'Modelo C (ilustrativo)', preco: 21990, detalhe: 'topo de linha, mais conforto' },
+  { nome: 'Modelo A (ilustrativo)', preco: 12990, detalhe: 'opção de entrada, para o uso diário' },
+  { nome: 'Modelo B (ilustrativo)', preco: 16990, detalhe: 'equilíbrio entre preço e recursos' },
+  { nome: 'Modelo C (ilustrativo)', preco: 21990, detalhe: 'linha completa, com mais recursos' },
 ]
 
 const TAXA_EXEMPLO = 0.0199
@@ -34,31 +34,31 @@ const formatoMoeda = new Intl.NumberFormat('pt-BR', {
 const MENSAGEM_INICIAL: Mensagem = {
   de: 'loja',
   texto:
-    'Olá! Vi que você veio do nosso anúncio no Instagram. Quer simular o financiamento, ver os modelos ou agendar uma visita para conhecer a moto?',
+    'Olá! Vi que você veio do nosso anúncio. Quer consultar preços, simular as condições de pagamento ou agendar uma visita?',
 }
 
 const CONVERSA_ESTATICA: Mensagem[] = [
-  { de: 'loja', texto: 'Olá! Obrigado pelo contato. Digite 1 para vendas, 2 para peças e 3 para suporte.' },
-  { de: 'cliente', texto: 'Oi! Vi o anúncio. Quanto fica financiada, com quanto de entrada?' },
+  { de: 'loja', texto: 'Olá! Obrigado pelo contato. Digite 1 para vendas, 2 para atendimento e 3 para suporte.' },
+  { de: 'cliente', texto: 'Oi! Vi o anúncio. Qual o preço e quais são as condições de pagamento?' },
   { de: 'loja', texto: 'Obrigado pela mensagem. Um de nossos atendentes responderá em breve.' },
 ]
 
 const PROBLEMA = [
-  'O cliente clica no anúncio no pico do interesse, atraído pela promessa de financiamento.',
-  'No WhatsApp, encontra um menu estático que não responde preço, entrada nem parcela.',
+  'O cliente clica no anúncio no momento de maior interesse, atraído pelo produto e pelas condições anunciadas.',
+  'No WhatsApp, encontra um menu automático que não responde preço nem condições de pagamento.',
   'Fora do horário comercial, a conversa simplesmente para — e o interesse esfria.',
 ]
 
 const CUSTO = [
-  'A verba do anúncio gera clique, mas não gera conversa qualificada.',
-  'O cliente compara outra loja e compra onde respondeu primeiro.',
-  'O vendedor gasta o dia repetindo respostas básicas em vez de negociar.',
+  'A verba do anúncio gera cliques, mas não gera conversas qualificadas.',
+  'O cliente compara outras empresas e compra onde foi atendido primeiro.',
+  'A equipe gasta o dia repetindo respostas básicas em vez de negociar.',
 ]
 
 const SOLUCAO = [
-  'Resposta em segundos com catálogo e condições reais da loja.',
-  'Simulação de financiamento dentro da conversa, sem formulário longo.',
-  'Visita agendada e resumo pronto para o vendedor continuar a venda.',
+  'Resposta em segundos com o catálogo e as condições reais da empresa.',
+  'Simulação das condições de pagamento dentro da conversa, sem formulários longos.',
+  'Visita agendada e resumo pronto para a equipe continuar a venda.',
 ]
 
 export function MotoCaseDemo() {
@@ -70,7 +70,7 @@ export function MotoCaseDemo() {
   const [modelo, setModelo] = useState<Modelo | null>(null)
   const [entradaPct, setEntradaPct] = useState<number | null>(null)
   const [prazo, setPrazo] = useState<number | null>(null)
-  const [intencao, setIntencao] = useState('Descobrir preço e parcela')
+  const [intencao, setIntencao] = useState('Consultar preço e condições')
   const [proximoPasso, setProximoPasso] = useState('Qualificar o interesse')
   const [digitando, setDigitando] = useState(false)
   const [timeoutId, setTimeoutId] = useState<number | null>(null)
@@ -115,7 +115,7 @@ export function MotoCaseDemo() {
 
   const whatsappHref = useMemo(() => {
     const texto =
-      'Oi Gabriel, vi a demonstração para lojas de motos no seu site e quero o diagnóstico gratuito sobre o atendimento do Instagram para o WhatsApp da minha loja.'
+      'Oi Gabriel, vi a demonstração no seu site e quero o diagnóstico gratuito sobre o atendimento do Instagram para o WhatsApp da minha empresa.'
     return `https://wa.me/${siteContent.contato.whatsappNumber}?text=${encodeURIComponent(texto)}`
   }, [])
 
@@ -147,7 +147,7 @@ export function MotoCaseDemo() {
     setModelo(null)
     setEntradaPct(null)
     setPrazo(null)
-    setIntencao('Descobrir preço e parcela')
+    setIntencao('Consultar preço e condições')
     setProximoPasso('Qualificar o interesse')
     setDigitando(false)
   }
@@ -156,7 +156,7 @@ export function MotoCaseDemo() {
     setModelo(escolhido)
     setEntradaPct(null)
     setPrazo(null)
-    setProximoPasso('Simular o financiamento')
+    setProximoPasso('Simular as condições de pagamento')
     responder(
       escolhido.nome,
       [
@@ -186,13 +186,13 @@ export function MotoCaseDemo() {
     const parcela =
       (financiado * TAXA_EXEMPLO) / (1 - Math.pow(1 + TAXA_EXEMPLO, -meses))
     setPrazo(meses)
-    setIntencao('Avaliar compra com financiamento')
-    setProximoPasso('Agendar visita ou falar com vendedor')
+    setIntencao('Avaliar compra parcelada')
+    setProximoPasso('Agendar visita ou falar com a equipe')
     responder(
       `${meses}x`,
       [
         `Simulação ilustrativa do ${modeloAtual.nome}: entrada de ${formatoMoeda.format(entrada)} e ${meses} parcelas de aproximadamente ${formatoMoeda.format(parcela)}.`,
-        'As condições reais dependem da loja, da financeira e da análise de crédito. Quer agendar uma visita para ver a moto e confirmar tudo com o vendedor?',
+        'As condições reais dependem da empresa e da análise de crédito. Quer agendar uma visita para conhecer o produto e confirmar tudo com a equipe de vendas?',
       ],
       'pos-simulacao',
     )
@@ -205,14 +205,14 @@ export function MotoCaseDemo() {
     const modeloAnimacao: Modelo = MODELOS[1] ?? {
       nome: 'Modelo B (ilustrativo)',
       preco: 16990,
-      detalhe: 'mais autonomia para trajetos longos',
+      detalhe: 'equilíbrio entre preço e recursos',
     }
     const ids = [
       window.setTimeout(() => {
-        setIntencao('Simular financiamento')
+        setIntencao('Simular condições de pagamento')
         responder(
-          'Quero simular o financiamento',
-          ['Claro. Qual modelo você viu no anúncio?'],
+          'Quero simular as condições de pagamento',
+          ['Claro. Qual produto você viu no anúncio?'],
           'modelo',
         )
       }, 900),
@@ -229,11 +229,11 @@ export function MotoCaseDemo() {
         )
       }, 8200),
       window.setTimeout(() => {
-        setProximoPasso('Vendedor confirma a visita')
+        setProximoPasso('Equipe confirma a visita')
         responder(
           'Amanhã de manhã',
           [
-            'Visita pré-agendada para amanhã de manhã. O vendedor já recebeu seu resumo e confirma o horário exato por aqui.',
+            'Visita pré-agendada para amanhã de manhã. A equipe de vendas já recebeu seu resumo e confirma o horário exato por aqui.',
           ],
           'fim',
         )
@@ -243,7 +243,7 @@ export function MotoCaseDemo() {
     setAnimacaoIds(ids)
   }
 
-  const passosFluxo = ['Anúncio', 'WhatsApp', 'Simulação', 'Visita', 'Vendedor']
+  const passosFluxo = ['Anúncio', 'WhatsApp', 'Simulação', 'Visita', 'Equipe']
   const indiceFluxo =
     etapa === 'fim' ? 4 : etapa === 'visita' || etapa === 'pos-simulacao' ? 3 : etapa === 'inicio' ? 0 : etapa === 'modelo' ? 1 : 2
   const temperaturaLead =
@@ -254,21 +254,21 @@ export function MotoCaseDemo() {
       case 'inicio':
         return [
           {
-            rotulo: 'Simular financiamento',
+            rotulo: 'Simular condições de pagamento',
             acao: () => {
-              setIntencao('Simular financiamento')
+              setIntencao('Simular condições de pagamento')
               responder(
-                'Quero simular o financiamento',
-                ['Claro. Qual modelo você viu no anúncio?'],
+                'Quero simular as condições de pagamento',
+                ['Claro. Qual produto você viu no anúncio?'],
                 'modelo',
               )
             },
           },
           {
-            rotulo: 'Ver modelos e preços',
+            rotulo: 'Ver produtos e preços',
             acao: () =>
               responder(
-                'Quero ver os modelos e preços',
+                'Quero ver os produtos e preços',
                 [
                   `Temos três linhas em destaque: ${MODELOS.map(
                     (item) => `${item.nome} por ${formatoMoeda.format(item.preco)}`,
@@ -282,10 +282,10 @@ export function MotoCaseDemo() {
             rotulo: 'Agendar uma visita',
             acao: () => {
               setIntencao('Agendar visita à loja')
-              setProximoPasso('Escolher o modelo da visita')
+              setProximoPasso('Escolher o produto da visita')
               responder(
                 'Quero agendar uma visita',
-                ['Ótimo. Qual modelo você quer conhecer pessoalmente?'],
+                ['Ótimo. Qual produto você quer conhecer pessoalmente?'],
                 'modelo',
               )
             },
@@ -323,23 +323,23 @@ export function MotoCaseDemo() {
             },
           },
           {
-            rotulo: 'Falar com o vendedor',
+            rotulo: 'Falar com a equipe de vendas',
             acao: () => {
-              setIntencao('Negociar com vendedor')
-              setProximoPasso('Vendedor assume com o resumo da conversa')
+              setIntencao('Negociar com a equipe de vendas')
+              setProximoPasso('Equipe assume com o resumo da conversa')
               responder(
-                'Quero falar com o vendedor',
+                'Quero falar com a equipe de vendas',
                 [
-                  'Perfeito. Já passei para o vendedor o modelo, a entrada e a simulação que você fez, para você não precisar repetir nada.',
+                  'Perfeito. Já passei para a equipe de vendas o produto, a entrada e a simulação que você fez, para você não precisar repetir nada.',
                 ],
                 'fim',
               )
             },
           },
           {
-            rotulo: 'Simular outro modelo',
+            rotulo: 'Simular outro produto',
             acao: () =>
-              responder('Quero simular outro modelo', ['Sem problema. Qual modelo?'], 'modelo'),
+              responder('Quero simular outro produto', ['Sem problema. Qual produto?'], 'modelo'),
           },
         ]
       case 'visita':
@@ -351,7 +351,7 @@ export function MotoCaseDemo() {
               horario,
               [
                 `Visita registrada para ${horario.toLowerCase()}. A loja confirma por aqui e te mando um lembrete antes.`,
-                'Se quiser, o vendedor já deixa o modelo separado para você ver com calma.',
+                'Se quiser, a equipe já deixa o produto separado para você ver com calma.',
               ],
               'fim',
             )
@@ -364,7 +364,7 @@ export function MotoCaseDemo() {
 
   const resumoVendedor: { rotulo: string; valor: string }[] = [
     { rotulo: 'Origem', valor: 'Anúncio do Instagram' },
-    { rotulo: 'Modelo', valor: modelo ? modelo.nome : 'Aguardando escolha' },
+    { rotulo: 'Produto', valor: modelo ? modelo.nome : 'Aguardando escolha' },
     {
       rotulo: 'Entrada',
       valor:
@@ -385,22 +385,23 @@ export function MotoCaseDemo() {
   const mensagensExibidas = modo === 'hoje' ? CONVERSA_ESTATICA : mensagens
 
   return (
-    <section id="caso-motos" className="py-20 border-b border-border" style={{ background: '#070d1d' }}>
+    <section id="exemplo-atendimento" className="py-20 border-b border-border" style={{ background: '#070d1d' }}>
       <div className="max-w-7xl mx-auto px-6">
         <header
           ref={headerRef}
           className={`text-center mb-12 reveal ${isHeaderVisible ? 'visible' : ''}`}
         >
-          <span className="section-tag">Exemplo local · Saquarema</span>
+          <span className="section-tag">Exemplo prático</span>
           <h2 className="section-title">
-            O anúncio promete financiamento.{' '}
-            <span className="gradient-text">O WhatsApp precisa responder na hora.</span>
+            O anúncio atrai o cliente.{' '}
+            <span className="gradient-text">O atendimento precisa responder na hora.</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Eu testei esse caminho em anúncios de lojas de motos autopropelidas da
-            cidade: o clique leva ao WhatsApp, mas o atendimento automático não
-            responde preço, entrada nem parcela. É exatamente aí que a venda
-            esfria. Abaixo, uma demonstração simples do que pode ser construído.
+            É uma situação comum em empresas que anunciam nas redes sociais: o
+            cliente clica no anúncio, chega ao WhatsApp com uma pergunta sobre
+            preço e condições de pagamento — e encontra um atendimento
+            automático que não responde. Abaixo, uma demonstração de como esse
+            caminho pode funcionar com um sistema sob medida.
           </p>
         </header>
 
@@ -494,7 +495,7 @@ export function MotoCaseDemo() {
           <div
             className="mb-6 rounded-3xl border px-5 py-5 md:px-7"
             style={{ borderColor: 'rgba(96,165,250,.20)', background: 'rgba(15,23,42,.72)' }}
-            aria-label="Fluxo animado do anúncio ao vendedor"
+            aria-label="Fluxo animado do anúncio à equipe de vendas"
           >
             <div className="relative">
               <div className="absolute left-0 right-0 top-[9px] h-[3px] rounded-full" style={{ background: 'rgba(148,163,184,.18)' }} />
@@ -541,7 +542,7 @@ export function MotoCaseDemo() {
                   M
                 </span>
                 <div>
-                  <p className="font-bold text-text-primary leading-tight">Loja de motos (demonstração)</p>
+                  <p className="font-bold text-text-primary leading-tight">Empresa (demonstração)</p>
                   <p className="text-xs text-text-muted leading-tight">
                     {modo === 'hoje' ? 'Atendimento automático limitado' : 'Responde na hora, a qualquer hora'}
                   </p>
@@ -553,7 +554,7 @@ export function MotoCaseDemo() {
                     color: modo === 'hoje' ? '#fca5a5' : '#86efac',
                   }}
                 >
-                  {modo === 'hoje' ? 'Lead esfriando' : 'Lead qualificado'}
+                  {modo === 'hoje' ? 'Contato aguardando' : 'Contato qualificado'}
                 </span>
               </div>
 
@@ -580,11 +581,11 @@ export function MotoCaseDemo() {
                 ))}
                 {modo === 'hoje' && (
                   <p className="justify-self-start text-xs text-text-muted">
-                    Sem resposta automática sobre financiamento. O cliente espera — ou procura outra loja.
+                    Sem resposta automática sobre preço e condições. O cliente aguarda — ou procura outra empresa.
                   </p>
                 )}
                 {modo === 'solucao' && digitando && (
-                  <p className="justify-self-start flex items-center gap-1.5 text-xs text-text-muted" aria-label="Loja está respondendo">
+                  <p className="justify-self-start flex items-center gap-1.5 text-xs text-text-muted" aria-label="Empresa está respondendo">
                     <span className="moto-typing-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
                     <span className="moto-typing-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
                     <span className="moto-typing-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
@@ -645,26 +646,26 @@ export function MotoCaseDemo() {
                 background:
                   'radial-gradient(circle at 85% 0%, rgba(6,182,212,.16), transparent 42%), rgba(15,23,42,.92)',
               }}
-              aria-label="Resumo que o vendedor recebe"
+              aria-label="Resumo que a equipe de vendas recebe"
             >
               <p className="font-mono text-xs font-bold uppercase tracking-[.14em] text-cyan-300">
-                O que o vendedor recebe
+                O que a equipe de vendas recebe
               </p>
               <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-text-primary">
                 {modo === 'hoje'
                   ? 'Hoje: uma conversa parada'
-                  : 'Um lead pronto para negociar'}
+                  : 'Um contato pronto para negociar'}
               </h3>
               <p className="mt-3 min-h-[72px] text-sm leading-6 text-text-secondary">
                 {modo === 'hoje'
-                  ? 'Sem automação, o vendedor abre o WhatsApp e encontra só uma pergunta sem contexto. Ele precisa perguntar tudo de novo — se o cliente ainda estiver lá.'
-                  : 'Enquanto o cliente conversa, o sistema monta o resumo ao lado. O vendedor entra sabendo modelo, entrada, parcela e intenção.'}
+                  ? 'Sem automação, a equipe abre o WhatsApp e encontra só uma pergunta sem contexto. É preciso perguntar tudo de novo — se o cliente ainda estiver lá.'
+                  : 'Enquanto o cliente conversa, o sistema monta o resumo ao lado. A equipe entra sabendo produto, entrada, parcela e intenção.'}
               </p>
 
-              <div className="mt-6" aria-label={`Temperatura do lead: ${temperaturaLead} por cento`}>
+              <div className="mt-6" aria-label={`Nível de interesse do contato: ${temperaturaLead} por cento`}>
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[.12em] text-text-muted">
-                    Temperatura do lead
+                    Nível de interesse
                   </p>
                   <p className="text-sm font-black" style={{ color: temperaturaLead >= 80 ? '#86efac' : '#a5f3fc' }}>
                     {temperaturaLead}%
@@ -676,7 +677,7 @@ export function MotoCaseDemo() {
                 <p className="mt-2 text-xs text-text-muted">
                   {modo === 'hoje'
                     ? 'Sem resposta na hora, o interesse cai antes de virar conversa.'
-                    : 'Cada resposta automática mantém o interesse alto até o vendedor assumir.'}
+                    : 'Cada resposta automática mantém o interesse alto até a equipe assumir.'}
                 </p>
               </div>
 
@@ -697,15 +698,16 @@ export function MotoCaseDemo() {
               </dl>
 
               <p className="mt-5 text-xs leading-5 text-text-muted">
-                Demonstração ilustrativa: modelos, preços e taxa de 1,99% ao mês são
+                Demonstração ilustrativa: produtos, preços e taxa de 1,99% ao mês são
                 exemplos. No sistema real, uso o catálogo, as condições e as regras
-                da sua loja. Aprovação de crédito depende da financeira.
+                da sua empresa. A aprovação de crédito depende da instituição
+                financeira.
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <Button asChild magnetic>
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    Quero isso na minha loja
+                    Quero isso na minha empresa
                   </a>
                 </Button>
                 <Button asChild variant="outline" magnetic>

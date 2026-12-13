@@ -24,12 +24,12 @@ const MERCADOS: { id: Mercado; rotulo: string; resumo: string }[] = [
   {
     id: 'clinicas',
     rotulo: 'Clínicas e consultórios',
-    resumo: 'Atendimento e agenda inteligentes, sem faltas',
+    resumo: 'Agenda organizada e confirmações automáticas',
   },
   {
     id: 'motos',
     rotulo: 'Motos e veículos',
-    resumo: 'Financiamento respondido na hora no WhatsApp',
+    resumo: 'Atendimento e condições de pagamento no WhatsApp',
   },
   {
     id: 'outros',
@@ -67,7 +67,7 @@ const MODULOS_CENTRAL = [
     numero: 'Módulo 4',
     titulo: 'Follow-up automatizado',
     descricao:
-      'O sistema identifica oportunidades paradas e cria lembretes ou mensagens programadas, respeitando consentimento — para nenhuma oportunidade ser esquecida.',
+      'O sistema identifica oportunidades paradas e cria lembretes ou mensagens programadas, respeitando consentimento — para que nenhuma oportunidade fique sem acompanhamento.',
     estado: 'Na demo única',
     ativo: true,
   },
@@ -116,7 +116,7 @@ const OUTRAS_AREAS = [
     area: 'Lojas de surf',
     solucao: 'CRM, Estoque e Inteligência Comercial',
     descricao:
-      'Prancha certa para cada cliente por nível, peso e tipo de onda, com campanha para o estoque que não gira.',
+      'Prancha certa para cada cliente por nível, peso e tipo de onda, com campanhas para o estoque de menor giro.',
   },
 ]
 
@@ -140,13 +140,13 @@ export function SolucoesPage() {
         <div ref={headerRef} className={`reveal ${isHeaderVisible ? 'visible' : ''}`}>
           <p className="section-tag">Exemplos de soluções · Saquarema e Região dos Lagos</p>
           <h1 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            Problemas reais de cada mercado, <span className="gradient-text">resolvidos sob medida</span>
+            Desafios de cada mercado, <span className="gradient-text">soluções sob medida</span>
           </h1>
           <p className="mt-5 max-w-3xl text-base md:text-lg leading-8 text-text-secondary">
-            Nada de robô genérico. Cada exemplo abaixo parte de um gargalo concreto de um mercado
-            da região, mostra o que esse gargalo custa e apresenta uma demonstração simples de
-            como um sistema feito para aquele negócio resolve — com o seu processo, os seus
-            produtos e as suas regras.
+            Cada exemplo abaixo parte de um desafio frequente em um mercado da região e apresenta,
+            em demonstração, como um sistema desenvolvido para aquele tipo de operação pode
+            apoiar o atendimento e a gestão — com o seu processo, os seus produtos e as suas
+            regras.
           </p>
         </div>
 
@@ -193,21 +193,22 @@ export function SolucoesPage() {
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O problema</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O desafio</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
-                A imobiliária recebe contatos de diversos canais, mas muitos leads não são
-                atendidos rapidamente, não recebem acompanhamento adequado ou acabam esquecidos no
-                processo comercial.
+                Com contatos chegando de vários canais, parte dos atendimentos demora a começar e o
+                acompanhamento nem sempre é contínuo — o que reduz as chances de visita e de
+                negociação.
               </p>
             </article>
             <article
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O que isso custa</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O impacto</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
-                Lead de portal pago e desperdiçado, corretor gastando tempo com quem não tem
-                perfil, visita que não acontece e uma base de interessados parada, sem retorno.
+                O investimento em portais rende menos quando o contato não é qualificado e
+                acompanhado: visitas deixam de acontecer e a base de interessados fica sem
+                retorno.
               </p>
             </article>
             <article
@@ -256,8 +257,8 @@ export function SolucoesPage() {
           </h3>
           <p className="mt-3 mb-8 max-w-3xl text-sm leading-6 text-text-secondary">
             Uma única animação atravessa os cinco módulos: a Marina chega pelo WhatsApp, é
-            qualificada pelo agente de IA, entra no pipeline, é resgatada pelo follow-up quando a
-            conversa para e aparece no dashboard do gerente. Toque em um módulo para pular direto
+            qualificada pelo agente de IA, entra no pipeline, recebe acompanhamento quando a
+            conversa pausa e aparece no dashboard do gerente. Toque em um módulo para pular direto
             para aquela etapa.
           </p>
           <DemoErrorBoundary><CentralImobiliariaDemo /></DemoErrorBoundary>
@@ -272,8 +273,8 @@ export function SolucoesPage() {
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-text-secondary">
             O cliente manda a lista da obra no WhatsApp — em texto ou foto — e o sistema interpreta
-            os itens, confere catálogo e estoque, calcula o orçamento e gera a proposta. Sem a
-            equipe parar o balcão para conferir produto por produto.
+            os itens, confere catálogo e estoque, calcula o orçamento e gera a proposta, sem
+            interromper o atendimento no balcão.
           </p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -281,7 +282,7 @@ export function SolucoesPage() {
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O problema</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O desafio</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
                 Pedidos de orçamento chegam por WhatsApp e a equipe precisa consultar muitos
                 produtos, conferir disponibilidade, calcular preços e responder rápido — quase
@@ -292,11 +293,10 @@ export function SolucoesPage() {
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O que isso custa</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O impacto</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
-                Cliente esperando resposta pede orçamento na concorrência; erro de conta vira
-                prejuízo ou discussão; e o produto falta na prateleira porque ninguém percebeu o
-                estoque acabando.
+                Orçamentos demorados tendem a perder espaço para respostas mais rápidas; erros de
+                cálculo geram retrabalho; e rupturas de estoque costumam ser percebidas tarde.
               </p>
             </article>
             <article
@@ -358,8 +358,8 @@ export function SolucoesPage() {
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-text-secondary">
             O paciente agenda pelo WhatsApp a qualquer hora, recebe confirmação e lembrete
-            automáticos, e quando alguém cancela, a vaga é oferecida à lista de espera. A agenda
-            fica cheia sem a recepção passar o dia no telefone.
+            automáticos, e quando alguém cancela, a vaga é oferecida à lista de espera. A
+            recepção ganha tempo para o atendimento presencial.
           </p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -367,21 +367,21 @@ export function SolucoesPage() {
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O problema</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fca5a5' }}>O desafio</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
-                Faltas em consultas, agenda mal aproveitada, recepção sobrecarregada com telefone
-                e WhatsApp, e paciente que some depois da primeira consulta.
+                Faltas em consultas, horários vagos, recepção com muitas demandas simultâneas de
+                telefone e WhatsApp, e retornos que nem sempre são programados.
               </p>
             </article>
             <article
               className="rounded-2xl border p-6"
               style={{ borderColor: 'rgba(148,163,184,.16)', background: 'rgba(15,23,42,.55)' }}
             >
-              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O que isso custa</h3>
+              <h3 className="font-extrabold text-lg" style={{ color: '#fcd34d' }}>O impacto</h3>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
-                Cada horário vazio é receita perdida que não volta. Mensagem sem resposta fora do
-                horário vira paciente de outra clínica — e retorno esquecido vira tratamento
-                abandonado.
+                Horários vagos representam capacidade ociosa; mensagens fora do horário comercial
+                aguardam resposta; e retornos não programados reduzem a continuidade do
+                cuidado.
               </p>
             </article>
             <article
@@ -436,7 +436,7 @@ export function SolucoesPage() {
       )}
 
       {mercado === 'motos' && (
-        <section className="pb-4" aria-label="Solução para lojas de motos">
+        <section className="pb-4" aria-label="Solução para motos e veículos">
           <DemoErrorBoundary><MotoCaseDemo /></DemoErrorBoundary>
         </section>
       )}
@@ -476,8 +476,8 @@ export function SolucoesPage() {
           </div>
 
           <p className="mt-6 max-w-3xl text-sm leading-6 text-text-secondary">
-            Não viu o seu mercado aqui? O método é o mesmo: mapear onde o cliente se perde,
-            automatizar esse ponto e medir o resultado. É isso que o diagnóstico gratuito faz,
+            Não viu o seu mercado aqui? O método é o mesmo: identificar onde o atendimento pode
+            melhorar, automatizar esse ponto e medir o resultado. É isso que o diagnóstico gratuito faz,
             sem custo e sem compromisso.
           </p>
           <a

@@ -21,7 +21,7 @@ const CENAS: Cena[] = [
   {
     etapa: 0,
     legenda:
-      'O cliente manda a lista da obra no WhatsApp — texto ou foto da lista escrita à mão. Hoje, essa mensagem esperaria horas até alguém conferir item por item.',
+      'O cliente manda a lista da obra no WhatsApp — texto ou foto da lista escrita à mão. Em um processo manual, a conferência item a item levaria bem mais tempo.',
     ficha: [
       ['Cliente', 'Obra do Sr. Almeida'],
       ['Canal', 'WhatsApp'],
@@ -54,7 +54,7 @@ const CENAS: Cena[] = [
   {
     etapa: 2,
     legenda:
-      'Orçamento calculado e proposta gerada em minutos: R$ 3.680,00, com a entrega dos blocos restantes programada. Sem erro de conta, sem cliente esperando.',
+      'Orçamento calculado e proposta gerada em minutos: R$ 3.680,00, com a entrega dos blocos restantes programada. Cálculo conferido e resposta ágil ao cliente.',
     ficha: [
       ['Total do orçamento', 'R$ 3.680,00'],
       ['Itens', '4 itens · preços ilustrativos'],

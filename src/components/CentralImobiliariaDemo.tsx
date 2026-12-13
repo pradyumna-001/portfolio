@@ -64,7 +64,7 @@ const CENAS: Cena[] = [
   },
   {
     modulo: 1,
-    legenda: 'Orçamento registrado: até R$ 700 mil. Sem faixa de preço, o corretor perderia tempo com visita fora do perfil.',
+    legenda: 'Orçamento registrado: até R$ 700 mil. Com a faixa registrada, o corretor apresenta apenas opções dentro do perfil.',
     ficha: [...FICHA_BASE, ['Compra ou aluguel', 'Compra'], ['Região', 'Itaúna'], ['Orçamento', 'Até R$ 700 mil']],
   },
   {
@@ -101,7 +101,7 @@ const CENAS: Cena[] = [
   },
   {
     modulo: 3,
-    legenda: 'O corretor apresentou as casas, mas Marina não respondeu há 3 dias. A oportunidade está parada — e o sistema percebe.',
+    legenda: 'O corretor apresentou as casas, mas Marina não respondeu há 3 dias. A conversa está pausada — e o sistema sinaliza para acompanhamento.',
     ficha: [...FICHA_BASE, ['Estágio no CRM', 'Visita realizada'], ['Alerta', 'Sem acompanhamento há 3 dias']],
   },
   {
@@ -459,7 +459,7 @@ export function CentralImobiliariaDemo() {
                   ['Marina demonstrou interesse em uma casa', cena >= 9],
                   ['Rafael apresentou os imóveis na visita', cena >= 9],
                   ['Marina não respondeu por 3 dias', cena >= 9],
-                  ['O sistema identificou a oportunidade parada', cena >= 9],
+                  ['O sistema sinalizou a conversa pausada', cena >= 9],
                   ['Contato sugerido e mensagem autorizada enviada', cena >= 10],
                   ['Marina respondeu; histórico atualizado', cena >= 11],
                 ].map(([texto, feito], index) => (
