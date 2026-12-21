@@ -438,6 +438,18 @@ export function SolucoesPage() {
       {mercado === 'motos' && (
         <section className="pb-4" aria-label="Solução para motos e veículos">
           <DemoErrorBoundary><MotoCaseDemo /></DemoErrorBoundary>
+          <div className="mx-auto max-w-3xl px-5 pb-16 text-center">
+            <p className="text-base leading-8 text-text-secondary">
+              Sua loja vende no cartão, sem financiamento? Veja a demonstração da simulação em 21x
+              por bandeira, com o lembrete do dia seguinte carregando a parcela.
+            </p>
+            <a
+              href="/portfolio/demo/simulacao-cartao/"
+              className="mt-4 inline-block rounded-lg border border-border px-5 py-3 font-semibold text-text-primary transition hover:border-accent"
+            >
+              Ver a demonstração da simulação no cartão
+            </a>
+          </div>
         </section>
       )}
 

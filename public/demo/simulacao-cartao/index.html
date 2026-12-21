@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demonstração — Simulação no cartão pelo WhatsApp</title>
+    <meta name="description" content="Veja como ficaria o atendimento no WhatsApp: simulação em 21x por bandeira na hora da pergunta e lembrete no dia seguinte com a parcela." />
+    <style>
+      :root {
+        --bg: #070d1d;
+        --panel: #0b1526;
+        --panel-2: #0e1a30;
+        --border: #1c2b47;
+        --text: #eef2f9;
+        --muted: #9db0cc;
+        --accent: #38bdf8;
+        --accent-2: #2563eb;
+        --wa-bg: #0b141a;
+        --wa-header: #1f2c34;
+        --wa-in: #1f2c34;
+        --wa-out: #005c4b;
+        --wa-text: #e9edef;
+        --wa-muted: #8696a0;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 16px 40px;
+      }
+      .wrap { width: 100%; max-width: 560px; }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 12px;
+        margin-bottom: 14px;
+      }
+      h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.2; font-weight: 800; margin-bottom: 10px; }
+      .lead { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+      .lead strong { color: var(--text); }
+
+      .phone {
+        background: var(--wa-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .wa-header {
+        background: var(--wa-header);
+        color: var(--wa-text);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      .avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 16px; color: #fff; flex: none;
+      }
+      .wa-header .name { font-weight: 700; font-size: 15px; }
+      .wa-header .status { font-size: 12px; color: var(--wa-muted); }
+      .chat {
+        height: 480px;
+        overflow-y: auto;
+        padding: 16px 12px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        scroll-behavior: smooth;
+      }
+      .day {
+        align-self: center;
+        background: #182229;
+        color: var(--wa-muted);
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 8px;
+        margin: 4px 0;
+      }
+      .msg {
+        max-width: 82%;
+        padding: 8px 10px 6px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: var(--wa-text);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+        white-space: pre-line;
+      }
+      .msg.show { opacity: 1; transform: none; }
+      .msg.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 2px; }
+      .msg.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 2px; }
+      .msg .time { display: block; text-align: right; font-size: 11px; color: var(--wa-muted); margin-top: 3px; }
+      .msg.out .time { color: #a7c9bd; }
+      .typing {
+        align-self: flex-start;
+        background: var(--wa-in);
+        border-radius: 10px;
+        border-top-left-radius: 2px;
+        padding: 12px 14px;
+        display: none;
+        gap: 5px;
+      }
+      .typing.show { display: flex; }
+      .typing span {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--wa-muted);
+        animation: blink 1.1s infinite;
+      }
+      .typing span:nth-child(2) { animation-delay: 0.18s; }
+      .typing span:nth-child(3) { animation-delay: 0.36s; }
+      @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+      .wa-input {
+        background: var(--wa-header);
+        padding: 10px 12px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .wa-input .box {
+        flex: 1; background: #2a3942; color: var(--wa-muted);
+        border-radius: 999px; padding: 9px 14px; font-size: 14px;
+      }
+      .wa-input .send {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: #00a884; color: #fff;
+        display: flex; align-items: center; justify-content: center; font-size: 16px;
+      }
+
+      .controls { display: flex; gap: 10px; margin: 16px 0 6px; flex-wrap: wrap; }
+      button {
+        font: inherit; cursor: pointer;
+        border-radius: 10px; padding: 10px 16px; font-size: 14px; font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--panel-2); color: var(--text);
+      }
+      button.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border: none; color: #fff; }
+      button:active { transform: scale(0.98); }
+
+      .steps { display: grid; gap: 10px; margin: 20px 0 4px; }
+      .step {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex; gap: 12px; align-items: flex-start;
+      }
+      .step .n {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff; font-size: 13px; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step p { font-size: 14.5px; color: var(--muted); }
+      .step p strong { color: var(--text); }
+
+      .note {
+        font-size: 13px; color: var(--muted);
+        border-left: 3px solid var(--accent);
+        padding: 8px 12px; margin: 18px 0;
+        background: var(--panel);
+        border-radius: 0 10px 10px 0;
+      }
+
+      .cta {
+        margin-top: 22px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+      }
+      .cta h2 { font-size: 19px; margin-bottom: 8px; }
+      .cta p { color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+      .cta .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .cta a {
+        text-decoration: none; font-weight: 700; font-size: 14.5px;
+        border-radius: 10px; padding: 12px 18px;
+      }
+      .cta a.wa { background: #00a884; color: #fff; }
+      .cta a.site { border: 1px solid var(--border); color: var(--text); background: var(--panel-2); }
+      footer { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+      footer a { color: var(--accent); text-decoration: none; }
+      @media (max-width: 480px) { .chat { height: 440px; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="tag">Demonstração ilustrativa</span>
+      <h1>O cliente pergunta o preço à noite. A simulação responde na hora.</h1>
+      <p class="lead">
+        Veja como ficaria o atendimento de uma loja de motos elétricas no WhatsApp:
+        <strong>simulação em 21x por bandeira no momento da pergunta</strong> e, no dia seguinte,
+        <strong>um lembrete com a parcela</strong> para o cliente que ainda não fechou.
+      </p>
+
+      <div class="phone" role="img" aria-label="Conversa de WhatsApp simulada: cliente pergunta a parcela da scooter às 21h47, recebe a simulação por bandeira, no dia seguinte recebe um lembrete com a parcela e confirma a visita à loja.">
+        <div class="wa-header">
+          <div class="avatar">O</div>
+          <div>
+            <div class="name">Online Motors Elétricas</div>
+            <div class="status">online agora</div>
+          </div>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="wa-input">
+          <div class="box">Mensagem</div>
+          <div class="send">➤</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="replay" type="button">Ver a demonstração</button>
+        <button id="speed" type="button">Velocidade: normal</button>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <p><strong>21h47, loja fechada.</strong> O anúncio continua rodando e o cliente pergunta a parcela. A simulação sai em segundos, por bandeira — sem ninguém precisar perguntar a bandeira nem calcular na mão.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <p><strong>Dia seguinte, 9h05.</strong> Quem simulou e não fechou recebe um lembrete com a parcela do modelo que perguntou — a conversa continua quente, com o número na mão do cliente.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <p><strong>Visita confirmada.</strong> O cliente responde, a visita é marcada e a equipe recebe o resumo pronto: modelo, bandeira e parcela simulada.</p>
+        </div>
+      </div>
+
+      <p class="note">
+        Valores ilustrativos, a partir de uma simulação real de referência (scooter de R$ 6.000 em 21x).
+        No diagnóstico gratuito, os números são refeitos com as taxas reais da maquininha da sua loja e com todos os seus modelos.
+      </p>
+
+      <div class="cta">
+        <h2>Quer ver isso funcionando com os seus modelos?</h2>
+        <p>Diagnóstico gratuito de 30 minutos: eu mostro o fluxo completo com os preços e condições da sua loja, sem custo e sem compromisso.</p>
+        <div class="actions">
+          <a class="wa" href="https://wa.me/5522981817697?text=Oi%20Gabriel%2C%20vi%20a%20demonstra%C3%A7%C3%A3o%20da%20simula%C3%A7%C3%A3o%20no%20cart%C3%A3o%20e%20quero%20o%20diagn%C3%B3stico%20gratuito.">Pedir o diagnóstico gratuito</a>
+          <a class="site" href="https://pradyumna-001.github.io/portfolio/solucoes">Ver as soluções no site</a>
+        </div>
+      </div>
+
+      <footer>
+        Gabriel Pradyumna — software sob medida para negócios locais ·
+        <a href="https://pradyumna-001.github.io/portfolio/">pradyumna-001.github.io/portfolio</a>
+      </footer>
+    </main>
+
+    <script>
+      var chat = document.getElementById('chat');
+      var speedBtn = document.getElementById('speed');
+      var replayBtn = document.getElementById('replay');
+      var speed = 1;
+      var timers = [];
+
+      var SCRIPT = [
+        { type: 'day', text: 'Hoje' },
+        { type: 'out', time: '21:47', text: 'Oi! Vi o anúncio de vocês. Quanto fica a scooter de R$ 6.000 em 21x no cartão?' },
+        { type: 'typing', wait: 1400 },
+        { type: 'in', time: '21:47', text: 'Oi! A scooter sai por R$ 6.000. Em 21x no cartão, fica assim:\n\n• Mastercard: 21x de R$ 350,10\n• Visa: 21x de R$ 352,40\n• Elo: 21x de R$ 354,85\n\nQuer que eu separe uma para você ver pessoalmente aqui na loja?' },
+        { type: 'pause', wait: 1600 },
+        { type: 'day', text: 'Amanhã' },
+        { type: 'typing', wait: 1200 },
+        { type: 'in', time: '09:05', text: 'Oi! Ontem você simulou a scooter de R$ 6.000 — ficou 21x de R$ 350,10 no Mastercard.\n\nEla continua aqui na loja. Quer passar hoje para dar uma volta nela?' },
+        { type: 'pause', wait: 1500 },
+        { type: 'out', time: '09:12', text: 'Quero sim! Passo hoje à tarde, umas 15h.' },
+        { type: 'typing', wait: 1100 },
+        { type: 'in', time: '09:12', text: 'Perfeito, deixei separada para você às 15h. Quando chegar, é só chamar a Mariana. Até já!' }
+      ];
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function addDay(text) {
+        var el = document.createElement('div');
+        el.className = 'day';
+        el.textContent = text;
+        chat.appendChild(el);
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      function addMsg(kind, text, time) {
+        var el = document.createElement('div');
+        el.className = 'msg ' + kind;
+        el.textContent = text;
+        var t = document.createElement('span');
+        t.className = 'time';
+        t.textContent = time + (kind === 'out' ? ' ✓✓' : '');
+        el.appendChild(t);
+        chat.appendChild(el);
+        requestAnimationFrame(function () { el.classList.add('show'); });
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      var typingEl = document.createElement('div');
+      typingEl.className = 'typing';
+      typingEl.innerHTML = '<span></span><span></span><span></span>';
+
+      function play() {
+        clearTimers();
+        chat.innerHTML = '';
+        chat.appendChild(typingEl);
+        typingEl.classList.remove('show');
+        var delay = 500;
+        SCRIPT.forEach(function (step) {
+          if (step.type === 'day') {
+            timers.push(setTimeout(function () { addDay(step.text); }, delay / speed));
+            delay += 500;
+          } else if (step.type === 'typing') {
+            timers.push(setTimeout(function () {
+              typingEl.classList.add('show');
+              chat.scrollTop = chat.scrollHeight;
+            }, delay / speed));
+            delay += step.wait;
+            timers.push(setTimeout(function () { typingEl.classList.remove('show'); }, delay / speed));
+            delay += 150;
+          } else if (step.type === 'pause') {
+            delay += step.wait;
+          } else {
+            timers.push(setTimeout(function () { addMsg(step.type, step.text, step.time); }, delay / speed));
+            delay += 900;
+          }
+        });
+      }
+
+      replayBtn.addEventListener('click', play);
+      speedBtn.addEventListener('click', function () {
+        speed = speed === 1 ? 2 : 1;
+        speedBtn.textContent = speed === 1 ? 'Velocidade: normal' : 'Velocidade: rápida';
+        play();
+      });
+
+      play();
+    </script>
+  </body>
+</html>
