@@ -69,6 +69,12 @@ export function Navbar() {
           <NavLink to="/projetos" className={navLinkClass}>
             Projetos
           </NavLink>
+          <NavLink to="/#processo" className={navLinkClass}>
+            Processo
+          </NavLink>
+          <NavLink to="/#sobre" className={navLinkClass}>
+            Sobre
+          </NavLink>
         </div>
 
         <a
@@ -155,6 +161,20 @@ export function Navbar() {
             onClick={() => setIsMenuOpen(false)}
           >
             Projetos
+          </NavLink>
+          <NavLink
+            to="/#processo"
+            className={navLinkClass}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Processo
+          </NavLink>
+          <NavLink
+            to="/#sobre"
+            className={navLinkClass}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Sobre
           </NavLink>
           <a
             href={siteContent.hero.ctaPrimary.href}

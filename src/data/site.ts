@@ -144,7 +144,12 @@ export const siteContent: SiteContent = {
       { valor: '3+', rotulo: 'Anos de IA e automação' },
       { valor: '100%', rotulo: 'Código próprio, seu' },
     ],
-    experiencia: ['BTG Pactual', 'Genial Investimentos', 'Hyperlocal', 'Insper Code'],
+    experiencia: [
+      'Mercado financeiro — fundos e investimentos',
+      'Gestão de ativos',
+      'Crédito e prevenção a fraudes',
+      'Insper Code (organização estudantil)',
+    ],
     principios: [
       {
         titulo: 'Direto comigo',
