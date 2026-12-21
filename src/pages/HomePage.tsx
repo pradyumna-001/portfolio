@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { About } from '../components/About'
 import { Button } from '../components/Button'
 import { Contact } from '../components/Contact'
 import { HomeCases } from '../components/HomeCases'
 import { Methodology } from '../components/Methodology'
+import { ProcessDiagnostic } from '../components/ProcessDiagnostic'
 import { siteContent } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 
@@ -128,7 +129,7 @@ export function HomePage() {
             className={`hero-badge reveal ${isBadgeVisible ? 'visible' : ''}`}
           >
             <span className="badge-dot" aria-hidden="true" />
-            Consultoria em automação e IA
+            Automação e IA · Saquarema e Região dos Lagos
           </div>
 
           <h1
@@ -153,6 +154,27 @@ export function HomePage() {
             {hero.subheadline}
           </p>
 
+          {hero.dores && hero.dores.length > 0 && (
+            <ul
+              className="flex flex-wrap justify-center gap-2 list-none p-0 m-0 mb-9"
+              aria-label="Problemas frequentes nas empresas da região"
+            >
+              {hero.dores.map((dor) => (
+                <li
+                  key={dor}
+                  className="inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold text-text-secondary"
+                  style={{
+                    borderColor: 'rgba(248,113,113,.28)',
+                    background: 'rgba(248,113,113,.07)',
+                  }}
+                >
+                  <span aria-hidden="true" className="text-red-400 font-black">×</span>
+                  {dor}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div
             ref={actionsRef}
             data-delay="200"
@@ -164,7 +186,7 @@ export function HomePage() {
               </a>
             </Button>
             <Button asChild variant="outline" magnetic>
-              <Link to={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
+              <a href={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</a>
             </Button>
           </div>
 
@@ -188,8 +210,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <About />
       <HomeCases />
       <Methodology />
+      <ProcessDiagnostic />
       <Contact />
     </>
   )
