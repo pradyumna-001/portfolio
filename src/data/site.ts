@@ -148,7 +148,6 @@ export const siteContent: SiteContent = {
       'Mercado financeiro — fundos e investimentos',
       'Gestão de ativos',
       'Crédito e prevenção a fraudes',
-      'Insper Code (organização estudantil)',
     ],
     principios: [
       {
