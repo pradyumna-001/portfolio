@@ -4,6 +4,8 @@ import { Button } from '../components/Button'
 import { Contact } from '../components/Contact'
 import { HomeCases } from '../components/HomeCases'
 import { Methodology } from '../components/Methodology'
+import { MotoCaseDemo } from '../components/MotoCaseDemo'
+import { PorQueEu } from '../components/PorQueEu'
 import { ProcessDiagnostic } from '../components/ProcessDiagnostic'
 import { siteContent } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
@@ -212,8 +214,10 @@ export function HomePage() {
 
       <About />
       <HomeCases />
+      <MotoCaseDemo />
       <Methodology />
       <ProcessDiagnostic />
+      <PorQueEu />
       <Contact />
     </>
   )

@@ -37,7 +37,7 @@ export function About() {
               />
             ) : (
               <div
-                className="flex w-full flex-col items-center justify-center gap-4 px-8 text-center"
+                className="flex w-full flex-col items-center justify-center gap-4 px-8 pb-44 text-center"
                 style={{
                   aspectRatio: '4 / 5',
                   background:
@@ -55,9 +55,6 @@ export function About() {
                 </span>
                 <span className="text-sm font-semibold text-slate-300">
                   Foto de apresentação
-                </span>
-                <span className="font-mono text-xs text-slate-500">
-                  public/gabriel.jpg
                 </span>
               </div>
             )}

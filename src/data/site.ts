@@ -71,9 +71,9 @@ export interface ContatoContent {
 export const siteContent: SiteContent = {
   hero: {
     headlineLines: [
-      'Seu negócio perde clientes',
-      'todos os dias por',
-      'falta de automação?',
+      'O cliente chama no',
+      'WhatsApp e fica',
+      'sem resposta?',
     ],
     subheadline:
       'Em Saquarema e na Região dos Lagos, atendimento demorado, tarefas manuais e informações espalhadas custam vendas e sobrecarregam a equipe. Em vez de contratar uma consultoria grande, com processos demorados e custosos, você conta com soluções sob medida, desenvolvidas para a realidade do seu negócio.',

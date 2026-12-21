@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { siteContent } from '../data/site'
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const location = useLocation()
+
+  // Fecha o menu mobile em qualquer troca de rota (inclusive voltar/avançar do navegador)
+  const [lastPathname, setLastPathname] = useState(location.pathname)
+  if (location.pathname !== lastPathname) {
+    setLastPathname(location.pathname)
+    setIsMenuOpen(false)
+  }
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 8)
@@ -54,6 +62,9 @@ export function Navbar() {
         <div className="hidden items-center gap-8 md:flex">
           <NavLink to="/" end className={navLinkClass}>
             Home
+          </NavLink>
+          <NavLink to="/solucoes" className={navLinkClass}>
+            Soluções
           </NavLink>
           <NavLink to="/projetos" className={navLinkClass}>
             Projetos
@@ -121,7 +132,7 @@ export function Navbar() {
 
       <div
         id="mobile-navigation"
-        className={`absolute top-16 right-0 left-0 border-b border-border bg-bg-deep/95 px-6 backdrop-blur-xl transition-all duration-300 md:hidden ${
+        className={`absolute top-16 right-0 left-0 border-b border-border bg-bg-deep px-6 transition-all duration-300 md:hidden ${
           isMenuOpen
             ? 'visible translate-y-0 opacity-100'
             : 'invisible -translate-y-2 opacity-0'
@@ -130,6 +141,13 @@ export function Navbar() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 py-4">
           <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
             Home
+          </NavLink>
+          <NavLink
+            to="/solucoes"
+            className={navLinkClass}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Soluções
           </NavLink>
           <NavLink
             to="/projetos"

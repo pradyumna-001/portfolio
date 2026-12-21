@@ -180,12 +180,12 @@ export function ProcessDiagnostic() {
           <div>
             <span className="section-tag">Diagnóstico gratuito</span>
             <h3 className="text-3xl md:text-[2.6rem] font-extrabold leading-[1.08] tracking-tight text-text-primary">
-              Descubra onde sua empresa está perdendo{' '}
-              <span className="gradient-text">tempo — e clientes</span>
+              Descubra onde o atendimento da sua empresa pode{' '}
+              <span className="gradient-text">ganhar tempo</span>
             </h3>
             <p className="mt-5 leading-8 text-text-secondary">
-              Muitas empresas perdem vendas não por falta de cliente, mas por demora
-              no atendimento, tarefas repetitivas e informações espalhadas. No
+              Em muitas empresas, o gargalo não é falta de cliente: é a demora
+              no atendimento, as tarefas repetitivas e as informações espalhadas. No
               diagnóstico, identifico onde automação e IA realmente fariam
               diferença — e onde não fariam.
             </p>
