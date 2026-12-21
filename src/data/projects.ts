@@ -325,7 +325,7 @@ export const projects: ProjectCase[] = [
   {
     id: 'investiga-ai',
     titulo: 'investiga_ai — PDF → IP Extraction → Whois/VirusTotal/IPAPI → Excel Report',
-    cliente: 'InsperCodeJr (Segurança Digital)',
+    cliente: 'Insper Code — organização estudantil (segurança digital)',
     categoria: 'Crédito e Dados',
     status: 'Em produção',
     contexto:

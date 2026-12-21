@@ -139,10 +139,10 @@ export function About() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild magnetic>
-              <a href="#diagnostico">Pedir diagnóstico gratuito</a>
+              <a href="/#diagnostico">Pedir diagnóstico gratuito</a>
             </Button>
             <Button asChild variant="outline" magnetic>
-              <a href="#processo">Ver como funciona</a>
+              <a href="/#processo">Ver como funciona</a>
             </Button>
           </div>
         </div>
